@@ -5,7 +5,7 @@ return {
   returns = {
     image = {
       type = 'Image?',
-      description = 'The Image.'
+      description = 'The Image, or `nil` if the readback isn\'t ready yet.'
     }
   },
   variants = {

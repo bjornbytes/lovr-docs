@@ -5,7 +5,7 @@ return {
   returns = {
     blob = {
       type = 'Blob?',
-      description = 'The Blob.'
+      description = 'The Blob, or `nil` if the Readback isn\'t ready yet.'
     }
   },
   variants = {

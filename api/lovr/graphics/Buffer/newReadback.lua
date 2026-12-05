@@ -2,8 +2,8 @@ return {
   tag = 'buffer-transfer',
   summary = 'Read back the contents of the Buffer asynchronously.',
   description = [[
-    Creates and returns a new `Readback` that will download the data in the Buffer from VRAM. Once
-    the readback is complete, `Readback:getData` returns the data as a table, or `Readback:getBlob`
+    Creates and returns a new `Readback` that downloads the data in the Buffer from VRAM. Once the
+    readback is complete, `Readback:getData` returns the data as a table, or `Readback:getBlob`
     returns the data as a `Blob`.
   ]],
   arguments = {

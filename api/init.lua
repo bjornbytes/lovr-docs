@@ -15472,7 +15472,7 @@ return {
               name = "newReadback",
               tag = "buffer-transfer",
               summary = "Read back the contents of the Buffer asynchronously.",
-              description = "Creates and returns a new `Readback` that will download the data in the Buffer from VRAM. Once the readback is complete, `Readback:getData` returns the data as a table, or `Readback:getBlob` returns the data as a `Blob`.",
+              description = "Creates and returns a new `Readback` that downloads the data in the Buffer from VRAM. Once the readback is complete, `Readback:getData` returns the data as a table, or `Readback:getBlob` returns the data as a `Blob`.",
               key = "Buffer:newReadback",
               module = "lovr.graphics",
               notes = "The offset and extent arguments must be a multiple of the Buffer's stride (unless it was created without a format).",
@@ -25487,12 +25487,17 @@ return {
         {
           name = "Readback",
           summary = "An asynchronous read of a GPU resource.",
-          description = "Readbacks track the progress of an asynchronous read of a `Buffer` or `Texture`.  The Readback can be polled for completion or the CPU with `Readback:isComplete`, or you can wait for it to finish using `Readback:wait`.",
+          description = "Readbacks track the progress of an asynchronous read of a `Buffer` or `Texture`.  The Readback can be polled for completion on the CPU with `Readback:isComplete`, or you can wait for it to finish using `Readback:wait`.",
           key = "Readback",
           module = "lovr.graphics",
           constructors = {
             "Buffer:newReadback",
             "Texture:newReadback"
+          },
+          examples = {
+            {
+              code = "texture = lovr.graphics.newTexture(1, 1, { usage = { 'render', 'transfer' } })\n\n-- Render to the texture with a Pass\npass = lovr.graphics.newPass(texture)\npass:setClear(0xff0000)\n\n-- Don't forget to submit the Pass before you read back the texture!\nlovr.graphics.submit(pass)\n\nreadback = texture:newReadback()\nreadback:wait()\n\nprint(readback:getImage():getPixel(0, 0)) --> 1, 0, 0, 1"
+            }
           },
           extends = "Object",
           methods = {
@@ -25514,7 +25519,7 @@ return {
                     {
                       name = "blob",
                       type = "Blob?",
-                      description = "The Blob."
+                      description = "The Blob, or `nil` if the Readback isn't ready yet."
                     }
                   }
                 }
@@ -25538,7 +25543,7 @@ return {
                     {
                       name = "data",
                       type = "table?",
-                      description = "A table containing the data that was read back."
+                      description = "A table containing the data that was read back, or `nil` if the Readback isn't ready yet."
                     }
                   }
                 }
@@ -25562,7 +25567,7 @@ return {
                     {
                       name = "image",
                       type = "Image?",
-                      description = "The Image."
+                      description = "The Image, or `nil` if the readback isn't ready yet."
                     }
                   }
                 }
@@ -25593,17 +25598,10 @@ return {
               description = "Blocks the CPU until the Readback is finished on the GPU.",
               key = "Readback:wait",
               module = "lovr.graphics",
-              notes = "If `lovr.graphics.submit` or `lovr.graphics.wait` has not been called since the readback was created, the readback has not been submitted yet, so no wait will occur and this function will return `false`.",
               variants = {
                 {
                   arguments = {},
-                  returns = {
-                    {
-                      name = "waited",
-                      type = "boolean",
-                      description = "Whether the CPU had to be blocked for waiting."
-                    }
-                  }
+                  returns = {}
                 }
               }
             }

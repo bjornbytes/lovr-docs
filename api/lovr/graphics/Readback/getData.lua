@@ -8,7 +8,9 @@ return {
   returns = {
     data = {
       type = 'table?',
-      description = 'A table containing the data that was read back.'
+      description = [[
+        A table containing the data that was read back, or `nil` if the Readback isn't ready yet.
+      ]]
     }
   },
   variants = {
