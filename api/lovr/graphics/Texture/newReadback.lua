@@ -62,44 +62,12 @@ return {
     It is not currently possible to read back a texture view.
   ]],
   example = {
-    description = [[
-      Take a screenshot when pressing a key.  This uses an intermediate texture and render pass, to
-      work around the fact that the window/headset textures don't support transfers.
-    ]],
+    description = 'Take a screenshot when pressing a key.',
     code = [[
       local screenshot = false
       local readback
-      local texture
-      local pass
-
-      function lovr.keypressed(key)
-        if key == 'p' then screenshot = true end
-      end
-
-      function lovr.load()
-        local width, height = lovr.headset.getDisplayDimensions()
-
-        texture = lovr.graphics.newTexture(width, height, {
-          usage = { 'render', 'transfer', 'sample' }
-        })
-
-        pass = lovr.graphics.newPass(texture)
-      end
 
       function lovr.update()
-        pass:reset()
-        for i = 1, lovr.headset.getViewCount() do
-          pass:setViewPose(i, lovr.headset.getViewPose(i))
-          pass:setProjection(i, lovr.headset.getViewAngles(i))
-        end
-        pass:text('hellooo', 0, 1.7, -1, .1)
-        lovr.graphics.submit(pass)
-
-        if screenshot and not readback then
-          readback = texture:newReadback()
-          screenshot = false
-        end
-
         if readback and readback:isComplete() then
           local filename = 'screenshot.png'
           lovr.filesystem.write(filename, readback:getImage():encode())
@@ -108,8 +76,24 @@ return {
         end
       end
 
-      function lovr.draw(p)
-        p:fill(texture)
+      function lovr.draw(pass)
+        pass:text('hellooo', 0, 1.7, -1, .1)
+
+        -- Need to submit the pass before creating the Readback,
+        -- so the Readback reads the texture after the Pass renders to it
+        lovr.graphics.submit(pass)
+
+        if screenshot and not readback then
+          local texture = pass:getCanvas()[1]
+          readback = texture:newReadback()
+          screenshot = false
+        end
+
+        return true
+      end
+
+      function lovr.keypressed(key)
+        if key == 'p' then screenshot = true end
       end
     ]]
   },
