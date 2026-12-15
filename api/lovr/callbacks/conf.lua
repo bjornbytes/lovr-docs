@@ -185,6 +185,11 @@ return {
               description = 'Whether the desktop window rendering should be antialiased.'
             },
             {
+              name = 'lowpower',
+              type = 'boolean',
+              description = 'Try to use an integrated GPU for rendering, instead of a discrete GPU.'
+            },
+            {
               name = 'hdr',
               type = 'boolean',
               description = [[
@@ -402,6 +407,8 @@ return {
           t.graphics.vsync = true
           t.graphics.stencil = false
           t.graphics.antialias = true
+          t.graphics.lowpower = false
+          t.graphics.hdr = false
           t.graphics.shadercache = true
 
           -- Headset settings
