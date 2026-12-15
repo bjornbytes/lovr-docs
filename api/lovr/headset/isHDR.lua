@@ -1,8 +1,8 @@
 return {
   tag = 'headset',
-  summary = 'Check if the **super experimental** HDR mode is active.',
+  summary = 'Check if the super experimental HDR mode is active.',
   description = [[
-    Returns whether the **super experimental** HDR mode is active.
+    Returns whether the super experimental HDR mode is active.
 
     To enable HDR, add `t.headset.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR
     headset texture if the VR runtime supports it.  If successful, then this function will return

@@ -13487,8 +13487,8 @@ return {
         {
           name = "isHDR",
           tag = "graphics-global",
-          summary = "Check if the **super experimental** HDR mode is active.",
-          description = "Returns whether the **super experimental** HDR mode is active.\n\nTo enable HDR, add `t.graphics.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR10 window.  If the GPU supports it, then this function will return true and the window texture will be HDR:\n\n- Its format will be `rgb10a2` instead of `rgba8`.\n- The display will assume its colors are in the Rec.2020 color space, instead of sRGB.\n- The display will assume its colors are encoded with the PQ transfer function, instead of sRGB.\n\nFor now, it's up to you to write PQ-encoded Rec.2020 color data from your shader when rendering to the window.",
+          summary = "Check if the super experimental HDR mode is active.",
+          description = "Returns whether the super experimental HDR mode is active.\n\nTo enable HDR, add `t.graphics.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR10 window.  If the GPU supports it, then this function will return true and the window texture will be HDR:\n\n- Its format will be `rgb10a2` instead of `rgba8`.\n- The display will assume its colors are in the Rec.2020 color space, instead of sRGB.\n- The display will assume its colors are encoded with the PQ transfer function, instead of sRGB.\n\nFor now, it's up to you to write PQ-encoded Rec.2020 color data from your shader when rendering to the window.",
           key = "lovr.graphics.isHDR",
           module = "lovr.graphics",
           notes = "The following shader helper functions make it easier to convert between sRGB colors and HDR10:\n\n    vec3 pqToLinear(vec3 color);\n    vec3 linearToPQ(vec3 color);\n    vec3 sRGBToRec2020(vec3 color);\n    vec3 rec2020ToSRGB(vec3 color);",
@@ -28987,8 +28987,8 @@ return {
         {
           name = "isHDR",
           tag = "headset",
-          summary = "Check if the **super experimental** HDR mode is active.",
-          description = "Returns whether the **super experimental** HDR mode is active.\n\nTo enable HDR, add `t.headset.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR headset texture if the VR runtime supports it.  If successful, then this function will return true and the headset texture will be HDR:\n\n- Its format will be `rgb10a2` instead of `rgba8`.\n- The runtime will assume its colors are in the Rec.2020 color space, instead of sRGB.\n- The runtime will assume its colors are encoded with the PQ transfer function, instead of sRGB.\n\nFor now, it's up to you to write PQ-encoded Rec.2020 color data from your shader when rendering to the headset.  This will be improved soon.",
+          summary = "Check if the super experimental HDR mode is active.",
+          description = "Returns whether the super experimental HDR mode is active.\n\nTo enable HDR, add `t.headset.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR headset texture if the VR runtime supports it.  If successful, then this function will return true and the headset texture will be HDR:\n\n- Its format will be `rgb10a2` instead of `rgba8`.\n- The runtime will assume its colors are in the Rec.2020 color space, instead of sRGB.\n- The runtime will assume its colors are encoded with the PQ transfer function, instead of sRGB.\n\nFor now, it's up to you to write PQ-encoded Rec.2020 color data from your shader when rendering to the headset.  This will be improved soon.",
           key = "lovr.headset.isHDR",
           module = "lovr.headset",
           notes = "The following shader helper functions make it easier to convert between sRGB colors and HDR10:\n\n    vec3 pqToLinear(vec3 color);\n    vec3 linearToPQ(vec3 color);\n    vec3 sRGBToRec2020(vec3 color);\n    vec3 rec2020ToSRGB(vec3 color);",

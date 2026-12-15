@@ -1,8 +1,8 @@
 return {
   tag = 'graphics-global',
-  summary = 'Check if the **super experimental** HDR mode is active.',
+  summary = 'Check if the super experimental HDR mode is active.',
   description = [[
-    Returns whether the **super experimental** HDR mode is active.
+    Returns whether the super experimental HDR mode is active.
 
     To enable HDR, add `t.graphics.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an
     HDR10 window.  If the GPU supports it, then this function will return true and the window
