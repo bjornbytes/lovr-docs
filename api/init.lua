@@ -35279,6 +35279,18 @@ return {
                       default = "true"
                     },
                     {
+                      name = "linearDamping",
+                      type = "number?",
+                      description = "The default linear damping for new colliders.  Linear damping is similar to drag or air resistance, slowing colliders down over time.",
+                      default = ".05"
+                    },
+                    {
+                      name = "angularDamping",
+                      type = "number?",
+                      description = "The default angular damping for new colliders.  Angular damping is similar to drag or air resistance, reducing colliders' angular velocity over time.",
+                      default = ".05"
+                    },
+                    {
                       name = "stabilization",
                       type = "number?",
                       description = "How quickly the physics engine corrects position error from collisions and joints, from 0 to 1.  If the value is too low, objects will be spongy, but if it's too high then physics will explode.  Values between .2 and .8 are recommended.",
@@ -41688,6 +41700,11 @@ return {
                           name = "contact",
                           type = "function?",
                           description = "The function called every frame while 2 colliders are in contact."
+                        },
+                        {
+                          name = "sleep",
+                          type = "function?",
+                          description = "The function called when a collider wakes up or goes to sleep."
                         }
                       }
                     }
@@ -44077,12 +44094,12 @@ return {
             {
               name = "setCallbacks",
               summary = "Set the World's collision callbacks.",
-              description = "Assigns collision callbacks to the world.  These callbacks are used to filter collisions or get notifications when colliders start or stop touching.  Callbacks are called during `World:update`.\n\n### Filter\n\nFilters collisions.  Receives two colliders and returns a boolean indicating if they should collide.  Note that it is much faster to use tags and `World:enableCollisionBetween` to control collision.  This should only be used when the logic for filtering the collision is highly dynamic.\n\n### Enter\n\nCalled when two colliders begin touching.  Receives two colliders and a `Contact` object with more information about the collision.  The `contact` callback will also be called for this collision.\n\n### Exit\n\nCalled when two colliders stop touching.  Receives two colliders.\n\n### Contact\n\nCalled continuously while two colliders are touching.  Receives two colliders and a `Contact` object with more information about the collision.  The contact can also be disabled to disable the collision response, and its friction/resitution/velocity can be changed.  There can be multiple active contact areas (called \"manifolds\") between a pair of colliders; this callback will be called for each one.",
+              description = "Assigns collision callbacks to the world.  These callbacks are used to filter collisions or get notifications when colliders start or stop touching.  Callbacks are called during `World:update`.\n\n### Filter\n\nFilters collisions.  Receives two colliders and returns a boolean indicating if they should collide.  Note that it is much faster to use tags and `World:enableCollisionBetween` to control collision.  This should only be used when the logic for filtering the collision is highly dynamic.\n\n### Enter\n\nCalled when two colliders begin touching.  Receives two colliders and a `Contact` object with more information about the collision.  The `contact` callback will also be called for this collision.\n\n### Exit\n\nCalled when two colliders stop touching.  Receives two colliders.\n\n### Contact\n\nCalled continuously while two colliders are touching.  Receives two colliders and a `Contact` object with more information about the collision.  The contact can also be disabled to disable the collision response, and its friction/resitution/velocity can be changed.  There can be multiple active contact areas (called \"manifolds\") between a pair of colliders; this callback will be called for each one.\n\n### Sleep\n\nCalled when a collider wakes up or goes to sleep.  Receives the collider and a boolean indicating whether it is now asleep.",
               key = "World:setCallbacks",
               module = "lovr.physics",
               examples = {
                 {
-                  code = "world:setCallbacks({\n  filter = function(a, b)\n    return true\n  end,\n  enter = function(a, b, contact)\n    -- play sounds, spawn particles, etc.\n    -- the collision has not been resolved yet, so the velocity of a and b\n    -- is the velocity before the collision, and can be used to estimate the\n    -- collision force\n  end,\n  exit = function(a, b)\n    -- a and b have stopped touching!\n  end,\n  contact = function(a, b, contact)\n    -- a and b are touching this frame\n    -- use sparingly, as this may be called many times per frame\n    -- use Contact:setFriction and Contact:setResitution to update\n    -- the contact behavior, or Contact:setSurfaceVelocity, for a\n    -- conveyor belt effect, or Contact:setEnabled to disable the\n    -- collision completely.\n  end\n})"
+                  code = "world:setCallbacks({\n  filter = function(a, b)\n    return true\n  end,\n  enter = function(a, b, contact)\n    -- play sounds, spawn particles, etc.\n    -- the collision has not been resolved yet, so the velocity of a and b\n    -- is the velocity before the collision, and can be used to estimate the\n    -- collision force\n  end,\n  exit = function(a, b)\n    -- a and b have stopped touching!\n  end,\n  contact = function(a, b, contact)\n    -- a and b are touching this frame\n    -- use sparingly, as this may be called many times per frame\n    -- use Contact:setFriction and Contact:setResitution to update\n    -- the contact behavior, or Contact:setSurfaceVelocity, for a\n    -- conveyor belt effect, or Contact:setEnabled to disable the\n    -- collision completely.\n  end,\n  sleep = function(a, asleep)\n    --\n  end\n})"
                 }
               },
               notes = "Note that when a collider goes to sleep, its active contacts will be removed and the `exit` callback will be called.\n\nIf callbacks are set on a particular `Thread`/coroutine, then `World:update` must be called from there as well.",
@@ -44117,6 +44134,11 @@ return {
                           name = "contact",
                           type = "function?",
                           description = "The function to call every frame while 2 colliders are in contact."
+                        },
+                        {
+                          name = "sleep",
+                          type = "function?",
+                          description = "The function to call when a collider wakes up or goes to sleep."
                         }
                       }
                     }

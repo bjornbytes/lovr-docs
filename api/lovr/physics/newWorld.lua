@@ -55,6 +55,24 @@ return {
           ]]
         },
         {
+          name = 'linearDamping',
+          type = 'number?',
+          default = '.05',
+          description = [[
+            The default linear damping for new colliders.  Linear damping is similar to drag or air
+            resistance, slowing colliders down over time.
+          ]]
+        },
+        {
+          name = 'angularDamping',
+          type = 'number?',
+          default = '.05',
+          description = [[
+            The default angular damping for new colliders.  Angular damping is similar to drag or
+            air resistance, reducing colliders' angular velocity over time.
+          ]]
+        },
+        {
           name = 'stabilization',
           type = 'number?',
           default = '0.2',

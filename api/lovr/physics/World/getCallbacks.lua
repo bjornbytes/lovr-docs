@@ -29,6 +29,11 @@ return {
           name = 'contact',
           type = 'function?',
           description = 'The function called every frame while 2 colliders are in contact.'
+        },
+        {
+          name = 'sleep',
+          type = 'function?',
+          description = 'The function called when a collider wakes up or goes to sleep.'
         }
       }
     }

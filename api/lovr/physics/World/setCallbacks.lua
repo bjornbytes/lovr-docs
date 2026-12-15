@@ -29,6 +29,11 @@ return {
     the collision response, and its friction/resitution/velocity can be changed.  There can be
     multiple active contact areas (called "manifolds") between a pair of colliders; this callback
     will be called for each one.
+
+    ### Sleep
+
+    Called when a collider wakes up or goes to sleep.  Receives the collider and a boolean
+    indicating whether it is now asleep.
   ]],
   arguments = {
     callbacks = {
@@ -54,6 +59,11 @@ return {
           name = 'contact',
           type = 'function?',
           description = 'The function to call every frame while 2 colliders are in contact.'
+        },
+        {
+          name = 'sleep',
+          type = 'function?',
+          description = 'The function to call when a collider wakes up or goes to sleep.'
         }
       }
     }
@@ -93,6 +103,9 @@ return {
         -- the contact behavior, or Contact:setSurfaceVelocity, for a
         -- conveyor belt effect, or Contact:setEnabled to disable the
         -- collision completely.
+      end,
+      sleep = function(a, asleep)
+        --
       end
     })
   ]],
