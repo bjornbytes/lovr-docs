@@ -17,16 +17,48 @@ return {
   ]],
   values = {
     {
+      name = 'i8',
+      description = 'One 8-bit signed integer.'
+    },
+    {
+      name = 'i8x2',
+      description = 'Two 8-bit signed integers.'
+    },
+    {
       name = 'i8x4',
       description = 'Four 8-bit signed integers.'
+    },
+    {
+      name = 'u8',
+      description = 'One 8-bit unsigned integer.'
+    },
+    {
+      name = 'u8x2',
+      description = 'Two 8-bit unsigned integers.'
     },
     {
       name = 'u8x4',
       description = 'Four 8-bit unsigned integers.'
     },
     {
+      name = 'sn8',
+      description = 'One 8-bit signed normalized value.'
+    },
+    {
+      name = 'sn8x2',
+      description = 'Two 8-bit signed normalized values.'
+    },
+    {
       name = 'sn8x4',
       description = 'Four 8-bit signed normalized values.'
+    },
+    {
+      name = 'un8',
+      description = 'One 8-bit unsigned normalized value.'
+    },
+    {
+      name = 'un8x2',
+      description = 'Two 8-bit unsigned normalized values.'
     },
     {
       name = 'un8x4',
@@ -65,12 +97,20 @@ return {
       description = 'Four 16-bit unsigned integers.'
     },
     {
+      name = 'sn16',
+      description = 'One 16-bit signed normalized value.'
+    },
+    {
       name = 'sn16x2',
       description = 'Two 16-bit signed normalized values.'
     },
     {
       name = 'sn16x4',
       description = 'Four 16-bit signed normalized values.'
+    },
+    {
+      name = 'un16',
+      description = 'One 16-bit unsigned normalized value.'
     },
     {
       name = 'un16x2',
@@ -111,6 +151,10 @@ return {
     {
       name = 'u32x4',
       description = 'Four 32-bit unsigned integers.'
+    },
+    {
+      name = 'f16',
+      description = 'One 16-bit floating point number.'
     },
     {
       name = 'f16x2',
@@ -199,12 +243,7 @@ return {
       </tbody>
     </table>
 
-    Additionally, the following convenience rules apply:
-
-    - Field types can end in an `s`, which will be stripped off.
-    - Field types can end in `x1`, which will be stripped off.
-
-    So you can write, e.g. `lovr.graphics.newBuffer(4, 'floats')`, which is cute!
+    Additionally, fields can end in `x1` for convenience, which will be stripped off.
   ]],
   related = {
     'lovr.graphics.newBuffer',

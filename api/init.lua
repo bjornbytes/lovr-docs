@@ -12157,23 +12157,55 @@ return {
           description = "Different types for `Buffer` fields.  These are scalar, vector, or matrix types, usually packed into small amounts of space to reduce the amount of memory they occupy.\n\nThe names are encoded as follows:\n\n- The data type:\n  - `i` for signed integer\n  - `u` for unsigned integer\n  - `sn` for signed normalized (-1 to 1)\n  - `un` for unsigned normalized (0 to 1)\n  - `f` for floating point\n- The bit depth of each component\n- The letter `x` followed by the component count (for vectors)",
           key = "DataType",
           module = "lovr.graphics",
-          notes = "In addition to these values, the following aliases can be used:\n\n<table>\n  <thead>\n    <tr>\n      <td>Alias</td>\n      <td>Maps to</td>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>vec2</code></td>\n      <td><code>f32x2</code></td>\n    </tr>\n    <tr>\n      <td><code>vec3</code></td>\n      <td><code>f32x3</code></td>\n    </tr>\n    <tr>\n      <td><code>vec4</code></td>\n      <td><code>f32x4</code></td>\n    </tr>\n    <tr>\n      <td><code>int</code></td>\n      <td><code>i32</code></td>\n    </tr>\n    <tr>\n      <td><code>uint</code></td>\n      <td><code>u32</code></td>\n    </tr>\n    <tr>\n      <td><code>float</code></td>\n      <td><code>f32</code></td>\n    </tr>\n    <tr>\n      <td><code>color</code></td>\n      <td><code>un8x4</code></td>\n    </tr>\n  </tbody> </table>\n\nAdditionally, the following convenience rules apply:\n\n- Field types can end in an `s`, which will be stripped off.\n- Field types can end in `x1`, which will be stripped off.\n\nSo you can write, e.g. `lovr.graphics.newBuffer(4, 'floats')`, which is cute!",
+          notes = "In addition to these values, the following aliases can be used:\n\n<table>\n  <thead>\n    <tr>\n      <td>Alias</td>\n      <td>Maps to</td>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>vec2</code></td>\n      <td><code>f32x2</code></td>\n    </tr>\n    <tr>\n      <td><code>vec3</code></td>\n      <td><code>f32x3</code></td>\n    </tr>\n    <tr>\n      <td><code>vec4</code></td>\n      <td><code>f32x4</code></td>\n    </tr>\n    <tr>\n      <td><code>int</code></td>\n      <td><code>i32</code></td>\n    </tr>\n    <tr>\n      <td><code>uint</code></td>\n      <td><code>u32</code></td>\n    </tr>\n    <tr>\n      <td><code>float</code></td>\n      <td><code>f32</code></td>\n    </tr>\n    <tr>\n      <td><code>color</code></td>\n      <td><code>un8x4</code></td>\n    </tr>\n  </tbody> </table>\n\nAdditionally, fields can end in `x1` for convenience, which will be stripped off.",
           related = {
             "lovr.graphics.newBuffer",
             "Buffer:getFormat"
           },
           values = {
             {
+              name = "i8",
+              description = "One 8-bit signed integer."
+            },
+            {
+              name = "i8x2",
+              description = "Two 8-bit signed integers."
+            },
+            {
               name = "i8x4",
               description = "Four 8-bit signed integers."
+            },
+            {
+              name = "u8",
+              description = "One 8-bit unsigned integer."
+            },
+            {
+              name = "u8x2",
+              description = "Two 8-bit unsigned integers."
             },
             {
               name = "u8x4",
               description = "Four 8-bit unsigned integers."
             },
             {
+              name = "sn8",
+              description = "One 8-bit signed normalized value."
+            },
+            {
+              name = "sn8x2",
+              description = "Two 8-bit signed normalized values."
+            },
+            {
               name = "sn8x4",
               description = "Four 8-bit signed normalized values."
+            },
+            {
+              name = "un8",
+              description = "One 8-bit unsigned normalized value."
+            },
+            {
+              name = "un8x2",
+              description = "Two 8-bit unsigned normalized values."
             },
             {
               name = "un8x4",
@@ -12212,12 +12244,20 @@ return {
               description = "Four 16-bit unsigned integers."
             },
             {
+              name = "sn16",
+              description = "One 16-bit signed normalized value."
+            },
+            {
               name = "sn16x2",
               description = "Two 16-bit signed normalized values."
             },
             {
               name = "sn16x4",
               description = "Four 16-bit signed normalized values."
+            },
+            {
+              name = "un16",
+              description = "One 16-bit unsigned normalized value."
             },
             {
               name = "un16x2",
@@ -12258,6 +12298,10 @@ return {
             {
               name = "u32x4",
               description = "Four 32-bit unsigned integers."
+            },
+            {
+              name = "f16",
+              description = "One 16-bit floating point number."
             },
             {
               name = "f16x2",
