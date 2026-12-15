@@ -19,6 +19,18 @@ return {
           description = 'The amount of VRAM used by `Texture` objects, in bytes.'
         },
         {
+          name = 'pipelines',
+          type = 'number',
+          description = [[
+            The number of shader pipelines that currently exist.  Each combination of render states
+            used with a particular shader needs a unique pipeline.  Pipelines must be compiled when
+            they are first used, which can take some time and cause a stutter if lots of pipelines
+            need to be compiled during a frame.  LÖVR compiles pipelines in parallel on worker
+            threads, and there is a cache of pipelines (`t.graphics.shadercache`) that tries to
+            cache some of the work on disk.
+          ]]
+        },
+        {
           name = 'memoryBudget',
           type = 'number',
           description = [[
