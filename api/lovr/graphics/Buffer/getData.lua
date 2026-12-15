@@ -1,6 +1,5 @@
 return {
   tag = 'buffer-transfer',
-  async = true,
   summary = 'Get the data in the Buffer.',
   description = 'Downloads the Buffer\'s data from VRAM and returns it as a table.',
   arguments = {

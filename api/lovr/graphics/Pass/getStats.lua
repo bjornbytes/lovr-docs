@@ -38,19 +38,25 @@ return {
         {
           name = 'submitTime',
           type = 'number',
+          deprecated = true,
           description = [[
             The amount of time taken on the CPU to submit the Pass the last time it was submitted,
             in seconds.  Only updates when timing stats have been enabled with
             `lovr.graphics.setTimingEnabled`, and has a few frames of delay.
+
+            Note: this is deprecated, use `lovr.graphics.getTiming` instead.
           ]]
         },
         {
           name = 'gpuTime',
           type = 'number',
+          deprecated = true,
           description = [[
             The amount of time taken on the GPU to process the Pass, in seconds.  Only updates when
             timing stats have been enabled with `lovr.graphics.setTimingEnabled`, and has a few
             frames of delay.
+
+            Note: this is deprecated, use `lovr.graphics.getTiming` instead.
           ]]
         }
       }

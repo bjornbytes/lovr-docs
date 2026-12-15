@@ -1,6 +1,5 @@
 return {
   tag = 'buffer-transfer',
-  async = true,
   summary = 'Create a new Blob containing the data in the Buffer.',
   description = [[
     Downloads the Buffer's data from VRAM and returns it as a `Blob`.  This is similar to

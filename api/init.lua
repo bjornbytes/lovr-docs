@@ -13264,6 +13264,61 @@ return {
           }
         },
         {
+          name = "getTiming",
+          tag = "work-submission",
+          summary = "Get timing information for submitted work.",
+          description = "Returns timing information for the passes that were most recently submitted.\n\nTiming must be enabled with `lovr.graphics.setTimingEnabled`, otherwise this will return `nil`.",
+          key = "lovr.graphics.getTiming",
+          module = "lovr.graphics",
+          examples = {
+            {
+              code = "lovr.graphics.setTimingEnabled(true)\n\nfunction lovr.draw(pass)\n  pass:cube(0, 1.7, -1, .5)\n\n  lovr.graphics.submit(pass)\n  lovr.task.start(function()\n    for pass, timing in pairs(lovr.graphics.getTiming() or {}) do\n      print(('Pass %q took %.1fms'):format(pass:getLabel(), timing.duration * 1e3))\n    end\n  end)\n\n  -- tell lovr not to submit the pass, since we already submitted it\n  return true\nend"
+            }
+          },
+          notes = "This function has to wait for the GPU work to finish before it returns, which will stall the CPU until the data is available.  The stall can be avoided by calling this function in a task, which will put the task to sleep until the timing data is ready.  See `lovr.task` for more details.",
+          related = {
+            "lovr.graphics.isTimingEnabled",
+            "lovr.graphics.setTimingEnabled",
+            "Pass:getStats",
+            "lovr.graphics.submit",
+            "lovr.graphics.wait"
+          },
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "timings",
+                  type = "table?",
+                  description = "A table where the keys are `Pass` objects and the values are tables of timing information, or `nil` if timing data is not available.",
+                  table = {
+                    {
+                      name = "[].duration",
+                      type = "number",
+                      description = "The amount of time the pass took on the GPU, in seconds."
+                    },
+                    {
+                      name = "[].submit",
+                      type = "number",
+                      description = "The amount of time the pass took on the CPU during `lovr.graphics.submit`, in seconds."
+                    },
+                    {
+                      name = "[].start",
+                      type = "number",
+                      description = "When the GPU started processing the pass, in seconds.  The timestamp is correlated with `lovr.timer.getTime` timestamps.  Can be `nil` if the GPU does not support this."
+                    },
+                    {
+                      name = "[].finish",
+                      type = "number",
+                      description = "When the GPU finished processing the pass, in seconds.  The timestamp is correlated with `lovr.timer.getTime` timestamps.  Can be `nil` if the GPU does not support this."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           name = "getWindowPass",
           tag = "graphics-objects",
           summary = "Get the window pass.",
@@ -15274,7 +15329,6 @@ return {
               description = "Downloads the Buffer's data from VRAM and returns it as a table.",
               key = "Buffer:getData",
               module = "lovr.graphics",
-              async = true,
               notes = "This function is very slow, because it stalls the CPU until the data has finished downloading from the GPU.  The stall can be avoided be calling this function in a task, which will put the task to sleep until the data is ready.  See `lovr.task` for more details.\n\nThe length of the table will equal the number of items read.  Here are some examples of how the table is formatted:\n\n    buffer = lovr.graphics.newBuffer('int', { 7 })\n    buffer:getData() --> returns { 7 }\n\n    buffer = lovr.graphics.newBuffer('vec3', { 7, 8, 9 })\n    buffer:getData() --> returns {{ 7, 8, 9 }}\n\n    buffer = lovr.graphics.newBuffer('int', { 1, 2, 3 })\n    buffer:getData() --> returns { 1, 2, 3 }\n\n    buffer = lovr.graphics.newBuffer({ 'vec2', 'vec2' }, {\n      vec2(1,2), vec2(3,4),\n      vec2(5,6), vec2(7,8)\n    })\n    buffer:getData() --> returns { { 1, 2, 3, 4 }, { 5, 6, 7, 8 } }\n\n    buffer = lovr.graphics.newBuffer({\n      { 'a', 'float' },\n      { 'b', 'float' }\n    }, { a = 1, b = 2 })\n    buffer:getData() --> returns { { 1, 2 } }\n\n    buffer = lovr.graphics.newBuffer({\n      { 'x', 'int', 3 }\n    }, { x = { 1, 2, 3 } })\n    buffer:getData() --> returns { { x = { 1, 2, 3 } } }\n\n    buffer = lovr.graphics.newBuffer({\n      { 'lights', {\n        { 'pos', 'vec3' },\n        { 'size', 'float' },\n      }, 10}\n    }, data)\n    buffer:getData() --> returns { { lights = { { pos = ..., size = ... }, ... } } }\n\nIn summary, each individual item is wrapped in a table, except if the format is a single number. If the format has nested types or arrays then the tables will be key-value, otherwise they will use numeric keys.",
               related = {
                 "Buffer:newBlob",
@@ -15442,7 +15496,6 @@ return {
               description = "Downloads the Buffer's data from VRAM and returns it as a `Blob`.  This is similar to `Buffer:getData`, but returns a `Blob` instead of a table.",
               key = "Buffer:newBlob",
               module = "lovr.graphics",
-              async = true,
               notes = "This function is very slow, because it stalls the CPU until the data has finished downloading from the GPU.  The stall can be avoided be calling this function in a task, which will put the task to sleep until the data is ready.  See `lovr.task` for more details.",
               related = {
                 "Buffer:getData",
@@ -21257,12 +21310,14 @@ return {
                         {
                           name = "submitTime",
                           type = "number",
-                          description = "The amount of time taken on the CPU to submit the Pass the last time it was submitted, in seconds.  Only updates when timing stats have been enabled with `lovr.graphics.setTimingEnabled`, and has a few frames of delay."
+                          description = "The amount of time taken on the CPU to submit the Pass the last time it was submitted, in seconds.  Only updates when timing stats have been enabled with `lovr.graphics.setTimingEnabled`, and has a few frames of delay.\n\nNote: this is deprecated, use `lovr.graphics.getTiming` instead.",
+                          deprecated = true
                         },
                         {
                           name = "gpuTime",
                           type = "number",
-                          description = "The amount of time taken on the GPU to process the Pass, in seconds.  Only updates when timing stats have been enabled with `lovr.graphics.setTimingEnabled`, and has a few frames of delay."
+                          description = "The amount of time taken on the GPU to process the Pass, in seconds.  Only updates when timing stats have been enabled with `lovr.graphics.setTimingEnabled`, and has a few frames of delay.\n\nNote: this is deprecated, use `lovr.graphics.getTiming` instead.",
+                          deprecated = true
                         }
                       }
                     }
