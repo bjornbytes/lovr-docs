@@ -10,7 +10,7 @@ return {
       examples = {
         {
           description = "A noop conf.lua that sets all configuration settings to their defaults:",
-          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.supersample = false\n  t.headset.seated = false\n  t.headset.antialias = true\n  t.headset.stencil = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
+          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.supersample = false\n  t.headset.seated = false\n  t.headset.stencil = false\n  t.headset.antialias = true\n  t.headset.hdr = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
         }
       },
       notes = "Disabling unused modules can improve startup time.\n\n`t.window` can be set to nil to avoid creating the window.  The window can later be opened manually using `lovr.system.openWindow`.\n\nEnabling the `t.graphics.debug` flag will add additional error checks and will send messages from the GPU driver to the `lovr.log` callback.  This will decrease performance but can help provide information on performance problems or other bugs.  It will also cause `lovr.graphics.newShader` to embed debugging information in shaders which allows inspecting variables and stepping through shaders line-by-line in tools like RenderDoc.\n\n`t.graphics.debug` can also be enabled using the `--graphics-debug` command line option.",
@@ -219,14 +219,19 @@ return {
                       description = "Whether <a data-key=\"lovr.headset.isSeated\">seated mode</a> should be used instead of standing, changing the headset coordinate space to place y=0 at eye level."
                     },
                     {
+                      name = "stencil",
+                      type = "boolean",
+                      description = "Whether headset rendering should have a stencil buffer."
+                    },
+                    {
                       name = "antialias",
                       type = "boolean",
                       description = "Whether headset rendering should be antialiased."
                     },
                     {
-                      name = "stencil",
+                      name = "hdr",
                       type = "boolean",
-                      description = "Whether headset rendering should have a stencil buffer."
+                      description = "Whether the (**super experimental**) HDR mode should be enabled.  See `lovr.headset.isHDR`."
                     },
                     {
                       name = "submitdepth",
@@ -13487,6 +13492,10 @@ return {
           key = "lovr.graphics.isHDR",
           module = "lovr.graphics",
           notes = "The following shader helper functions make it easier to convert between sRGB colors and HDR10:\n\n    vec3 pqToLinear(vec3 color);\n    vec3 linearToPQ(vec3 color);\n    vec3 sRGBToRec2020(vec3 color);\n    vec3 rec2020ToSRGB(vec3 color);",
+          related = {
+            "lovr.headset.isHDR",
+            "lovr.conf"
+          },
           variants = {
             {
               arguments = {},
@@ -28970,6 +28979,31 @@ return {
                   name = "focused",
                   type = "boolean",
                   description = "Whether the application is focused."
+                }
+              }
+            }
+          }
+        },
+        {
+          name = "isHDR",
+          tag = "headset",
+          summary = "Check if the **super experimental** HDR mode is active.",
+          description = "Returns whether the **super experimental** HDR mode is active.\n\nTo enable HDR, add `t.headset.hdr` to `lovr.conf`.  When enabled, LÖVR will try to create an HDR headset texture if the VR runtime supports it.  If successful, then this function will return true and the headset texture will be HDR:\n\n- Its format will be `rgb10a2` instead of `rgba8`.\n- The runtime will assume its colors are in the Rec.2020 color space, instead of sRGB.\n- The runtime will assume its colors are encoded with the PQ transfer function, instead of sRGB.\n\nFor now, it's up to you to write PQ-encoded Rec.2020 color data from your shader when rendering to the headset.  This will be improved soon.",
+          key = "lovr.headset.isHDR",
+          module = "lovr.headset",
+          notes = "The following shader helper functions make it easier to convert between sRGB colors and HDR10:\n\n    vec3 pqToLinear(vec3 color);\n    vec3 linearToPQ(vec3 color);\n    vec3 sRGBToRec2020(vec3 color);\n    vec3 rec2020ToSRGB(vec3 color);",
+          related = {
+            "lovr.graphics.isHDR",
+            "lovr.conf"
+          },
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "hdr",
+                  type = "boolean",
+                  description = "Whether HDR is enabled."
                 }
               }
             }

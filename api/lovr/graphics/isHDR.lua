@@ -35,5 +35,9 @@ return {
         vec3 linearToPQ(vec3 color);
         vec3 sRGBToRec2020(vec3 color);
         vec3 rec2020ToSRGB(vec3 color);
-  ]]
+  ]],
+  related = {
+    'lovr.headset.isHDR',
+    'lovr.conf'
+  }
 }

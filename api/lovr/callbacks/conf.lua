@@ -238,14 +238,22 @@ return {
               ]]
             },
             {
+              name = 'stencil',
+              type = 'boolean',
+              description = 'Whether headset rendering should have a stencil buffer.'
+            },
+            {
               name = 'antialias',
               type = 'boolean',
               description = 'Whether headset rendering should be antialiased.'
             },
             {
-              name = 'stencil',
+              name = 'hdr',
               type = 'boolean',
-              description = 'Whether headset rendering should have a stencil buffer.'
+              description = [[
+                Whether the (**super experimental**) HDR mode should be enabled.  See
+                `lovr.headset.isHDR`.
+              ]]
             },
             {
               name = 'submitdepth',
@@ -406,8 +414,9 @@ return {
           t.headset.start = true
           t.headset.supersample = false
           t.headset.seated = false
-          t.headset.antialias = true
           t.headset.stencil = false
+          t.headset.antialias = true
+          t.headset.hdr = false
           t.headset.submitdepth = true
           t.headset.overlay = false
 
