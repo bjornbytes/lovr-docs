@@ -7,6 +7,10 @@ return {
     created with the updated properties.
   ]],
   arguments = {
+    texture = {
+      type = 'Texture | Image',
+      description = 'A Texture or Image to use for the color texture.'
+    },
     properties = {
       type = 'table',
       description = 'Material properties.',
@@ -197,6 +201,10 @@ return {
   variants = {
     {
       arguments = { 'properties' },
+      returns = { 'material' }
+    },
+    {
+      arguments = { 'texture' },
       returns = { 'material' }
     }
   },

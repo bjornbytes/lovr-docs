@@ -13851,6 +13851,22 @@ return {
                   description = "The new material."
                 }
               }
+            },
+            {
+              arguments = {
+                {
+                  name = "texture",
+                  type = "Texture | Image",
+                  description = "A Texture or Image to use as the color texture."
+                }
+              },
+              returns = {
+                {
+                  name = "material",
+                  type = "Material",
+                  description = "The new material."
+                }
+              }
             }
           }
         },
