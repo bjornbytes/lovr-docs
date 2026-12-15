@@ -145,7 +145,7 @@ The following built-in variables and macros are available in vertex and fragment
     <tr>
       <td><code>Time</code></td>
       <td>float</td>
-      <td>Current time in seconds (<code>lovr.headset.getTime</code>).</td>
+      <td>Current time, in seconds (<code>lovr.timer.getDisplayTime</code>).</td>
     </tr>
     <tr>
       <td><code>CameraPositionWorld</code></td>

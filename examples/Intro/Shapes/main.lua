@@ -6,7 +6,7 @@ local function drawLabel(pass, str, x, y, z)
 end
 
 function lovr.draw(pass)
-  local t = lovr.headset.getTime()
+  local t = lovr.timer.getDisplayTime()
   local x, y, z
 
   -- Point

@@ -9,6 +9,6 @@ function lovr.load()
 end
 
 function lovr.draw(pass)
-  model:animate(1, lovr.headset.getTime())
+  model:animate(1, lovr.timer.getDisplayTime())
   pass:draw(model, 0, 0, -4, .2)
 end

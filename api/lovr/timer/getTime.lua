@@ -18,6 +18,6 @@ return {
     }
   },
   related = {
-    'lovr.headset.getTime'
+    'lovr.timer.getDisplayTime'
   }
 }

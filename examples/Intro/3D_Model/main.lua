@@ -4,5 +4,5 @@ end
 
 function lovr.draw(pass)
   pass:setShader('normal')
-  pass:draw(model, 0, 1.7, -3, 1, lovr.headset.getTime() * .25)
+  pass:draw(model, 0, 1.7, -3, 1, lovr.timer.getDisplayTime() * .25)
 end

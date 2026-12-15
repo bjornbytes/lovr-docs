@@ -21,7 +21,7 @@ function lovr.draw(pass)
 end
 
 renderScene = function(pass, isCamera)
-  local t = lovr.headset.getTime()
+  local t = lovr.timer.getDisplayTime()
 
   -- Draw the ground
   pass:setColor(.15, .15, .15)

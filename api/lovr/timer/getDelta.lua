@@ -2,8 +2,7 @@ return {
   summary = 'Get the time elapsed since the last update.',
   description = [[
     Returns the time between the last two frames.  This is the same value as the `dt` argument
-    provided to `lovr.update` when VR is disabled.  When VR is enabled, the `dt` will instead be
-    `lovr.headset.getDeltaTime`.
+    provided to `lovr.update`.
   ]],
   arguments = {},
   returns = {
@@ -22,9 +21,11 @@ return {
     The return value of this function will remain the same until `lovr.timer.step` is called.  This
     function should not be used to measure times for game behavior or benchmarking, use
     `lovr.timer.getTime` for that.
+
+    The delta time uses the difference between the current value of `lovr.timer.getDisplayTime` and
+    its value from the previous frame.
   ]],
   related = {
-    'lovr.headset.getDeltaTime',
     'lovr.timer.getTime',
     'lovr.update'
   }

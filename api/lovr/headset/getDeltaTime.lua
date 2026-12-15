@@ -1,5 +1,6 @@
 return {
   tag = 'headset-misc',
+  deprecated = true,
   summary = 'Get the predicted delta time.',
   description = [[
     Returns the headset delta time, which is the difference between the current and previous

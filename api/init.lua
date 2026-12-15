@@ -27578,6 +27578,7 @@ return {
           description = "Returns the headset delta time, which is the difference between the current and previous predicted display times.  When the headset is active, this will be the `dt` value passed in to `lovr.update`.",
           key = "lovr.headset.getDeltaTime",
           module = "lovr.headset",
+          deprecated = true,
           related = {
             "lovr.headset.getTime",
             "lovr.timer.getTime",
@@ -28494,6 +28495,7 @@ return {
           description = "Returns the estimated time in the future at which the light from the pixels of the current frame will hit the eyes of the user.\n\nThis can be used as a replacement for `lovr.timer.getTime` for timestamps that are used for rendering to get a smoother result that is synchronized with the display of the headset.",
           key = "lovr.headset.getTime",
           module = "lovr.headset",
+          deprecated = true,
           notes = "This has a different epoch than `lovr.timer.getTime`, so it is not guaranteed to be close to that value.",
           related = {
             "lovr.headset.getDeltaTime",
@@ -45876,12 +45878,11 @@ return {
         {
           name = "getDelta",
           summary = "Get the time elapsed since the last update.",
-          description = "Returns the time between the last two frames.  This is the same value as the `dt` argument provided to `lovr.update` when VR is disabled.  When VR is enabled, the `dt` will instead be `lovr.headset.getDeltaTime`.",
+          description = "Returns the time between the last two frames.  This is the same value as the `dt` argument provided to `lovr.update`.",
           key = "lovr.timer.getDelta",
           module = "lovr.timer",
-          notes = "The return value of this function will remain the same until `lovr.timer.step` is called.  This function should not be used to measure times for game behavior or benchmarking, use `lovr.timer.getTime` for that.",
+          notes = "The return value of this function will remain the same until `lovr.timer.step` is called.  This function should not be used to measure times for game behavior or benchmarking, use `lovr.timer.getTime` for that.\n\nThe delta time uses the difference between the current value of `lovr.timer.getDisplayTime` and its value from the previous frame.",
           related = {
-            "lovr.headset.getDeltaTime",
             "lovr.timer.getTime",
             "lovr.update"
           },
@@ -45893,6 +45894,28 @@ return {
                   name = "dt",
                   type = "number",
                   description = "The delta time, in seconds."
+                }
+              }
+            }
+          }
+        },
+        {
+          name = "getDisplayTime",
+          summary = "Get the current time.",
+          description = "Returns the estimated time that the current frame will be shown on the display.\n\nUsing the display time (instead of the current time) is useful to render objects in the place they will be when the frame is shown on the display, which leads to smoother animation.\n\nThis help keeps motion as smooth as possible in VR.  When the headset module is disabled, this function is identical to `lovr.timer.getTime`.",
+          key = "lovr.timer.getDisplayTime",
+          module = "lovr.timer",
+          related = {
+            "lovr.timer.getTime"
+          },
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "time",
+                  type = "number",
+                  description = "The display time, in seconds."
                 }
               }
             }
@@ -45924,7 +45947,7 @@ return {
           key = "lovr.timer.getTime",
           module = "lovr.timer",
           related = {
-            "lovr.headset.getTime"
+            "lovr.timer.getDisplayTime"
           },
           variants = {
             {

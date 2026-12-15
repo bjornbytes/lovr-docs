@@ -14,7 +14,7 @@ end
 function lovr.draw(pass)
   -- Track metrics in the Tally when drawing the cube
   pass:beginTally()
-  pass:cube(0, 0.7, -1, .5, lovr.headset.getTime())
+  pass:cube(0, 0.7, -1, .5, lovr.timer.getDisplayTime())
   pass:finishTally()
 
   -- Render most recent tally result

@@ -1,4 +1,5 @@
 return {
+  deprecated = true,
   tag = 'headset-misc',
   summary = 'Get the predicted display time.',
   description = [[
