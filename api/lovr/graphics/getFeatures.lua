@@ -66,6 +66,11 @@ return {
           description = 'Whether shader code can use doubles.'
         },
         {
+          name = 'float16',
+          type = 'boolean',
+          description = 'Whether shader code can use 16 bit floats (`float16_t`).'
+        },
+        {
           name = 'int64',
           type = 'boolean',
           description = 'Whether shader code can use signed and unsigned 64-bit integers.'
@@ -76,12 +81,9 @@ return {
           description = 'Whether shader code can use signed and unsigned 16-bit integers.'
         },
         {
-          name = 'cubic',
+          name = 'int8',
           type = 'boolean',
-          description = [[
-            Whether the GPU supports cubic texture filtering.  To check for specific format support,
-            use `lovr.graphics.isFormatSupported` with the `cubic` `TextureFeature`.
-          ]]
+          description = 'Whether shader code can use signed and unsigned 8-bit integers.'
         }
       }
     }

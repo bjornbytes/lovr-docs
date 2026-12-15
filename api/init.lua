@@ -12450,10 +12450,6 @@ return {
             {
               name = "linear",
               description = "A smooth appearance where neighboring pixels are averaged."
-            },
-            {
-              name = "cubic",
-              description = "An even smoother appearance, but slower and typically only available on mobile GPUs. Use `lovr.graphics.isFormatSupported('format', 'cubic')` to check for support for a specific format, or `lovr.graphics.getFeatures().cubic` to see if cubic filtering is supported at all.\n\nNote that this can only be used for `min` and `mag` options in sampler.  Trying to use this for the `mip` filter mode will silently fall back to `linear`."
             }
           }
         },
@@ -12762,10 +12758,6 @@ return {
             {
               name = "blit",
               description = "The Texture can be used with `Pass:blit` and `Pass:generateMipmaps`."
-            },
-            {
-              name = "cubic",
-              description = "The Texture can be used with a sampler that uses a `cubic` filter mode.  See `FilterMode`."
             }
           }
         },
@@ -13129,6 +13121,11 @@ return {
                       description = "Whether shader code can use doubles."
                     },
                     {
+                      name = "float16",
+                      type = "boolean",
+                      description = "Whether shader code can use 16 bit floats (`float16_t`)."
+                    },
+                    {
                       name = "int64",
                       type = "boolean",
                       description = "Whether shader code can use signed and unsigned 64-bit integers."
@@ -13139,9 +13136,9 @@ return {
                       description = "Whether shader code can use signed and unsigned 16-bit integers."
                     },
                     {
-                      name = "cubic",
+                      name = "int8",
                       type = "boolean",
-                      description = "Whether the GPU supports cubic texture filtering.  To check for specific format support, use `lovr.graphics.isFormatSupported` with the `cubic` `TextureFeature`."
+                      description = "Whether shader code can use signed and unsigned 8-bit integers."
                     }
                   }
                 }
