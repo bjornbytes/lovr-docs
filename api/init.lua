@@ -10,7 +10,7 @@ return {
       examples = {
         {
           description = "A noop conf.lua that sets all configuration settings to their defaults:",
-          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.supersample = false\n  t.headset.seated = false\n  t.headset.mask = true\n  t.headset.antialias = true\n  t.headset.stencil = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
+          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.supersample = false\n  t.headset.seated = false\n  t.headset.antialias = true\n  t.headset.stencil = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
         }
       },
       notes = "Disabling unused modules can improve startup time.\n\n`t.window` can be set to nil to avoid creating the window.  The window can later be opened manually using `lovr.system.openWindow`.\n\nEnabling the `t.graphics.debug` flag will add additional error checks and will send messages from the GPU driver to the `lovr.log` callback.  This will decrease performance but can help provide information on performance problems or other bugs.  It will also cause `lovr.graphics.newShader` to embed debugging information in shaders which allows inspecting variables and stepping through shaders line-by-line in tools like RenderDoc.\n\n`t.graphics.debug` can also be enabled using the `--graphics-debug` command line option.",
@@ -217,11 +217,6 @@ return {
                       name = "seated",
                       type = "boolean",
                       description = "Whether <a data-key=\"lovr.headset.isSeated\">seated mode</a> should be used instead of standing, changing the headset coordinate space to place y=0 at eye level."
-                    },
-                    {
-                      name = "mask",
-                      type = "boolean",
-                      description = "Enable or disable the headset mask.  This is an optimization that skips rendering pixels on the edges of the headset texture that can't be seen while in the headset due to lens distortion.  When enabled, at the beginning of the frame, the edges of the headset texture will be filled in with black (and depth = 1)."
                     },
                     {
                       name = "antialias",
@@ -13857,7 +13852,7 @@ return {
                 {
                   name = "texture",
                   type = "Texture | Image",
-                  description = "A Texture or Image to use as the color texture."
+                  description = "A Texture or Image to use for the color texture."
                 }
               },
               returns = {
@@ -28105,6 +28100,32 @@ return {
                   name = "layers",
                   type = "{Layer}",
                   description = "The list of layers."
+                }
+              }
+            }
+          }
+        },
+        {
+          name = "getMask",
+          tag = "headset",
+          summary = "Get a Mesh that covers invisible pixels.",
+          description = "Returns a `Mesh` that can be rendered to the display to cover edges of the screen that can't be seen due to the shape of the lenses in the headset.\n\nRendering these pixels is wasteful since they will never be visible, so rendering a mask to the depth or stencil buffer at the beginning of the frame can save some GPU performance by using the depth or stencil test to reject those pixels early.",
+          key = "lovr.headset.getMask",
+          module = "lovr.headset",
+          examples = {
+            {
+              code = "function lovr.draw(pass)\n  local mask = lovr.headset.getMask()\n\n  if mask then\n    pass:setColor(0, 0, 0)\n    pass:setShader('mask')\n    pass:draw(mask)\n    pass:setShader()\n    pass:setColor(1, 1, 1)\n  end\n\n  -- carry on\nend"
+            }
+          },
+          notes = "LÖVR has a `DefaultShader` named `mask` that takes care of rendering the mask to the display.\n\nThe mask can change sometimes (for example, if the IPD is adjusted), so it is a good idea to call this function every frame, or at least periodically, to get an up to date mask to use.",
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "mask",
+                  type = "Mesh?",
+                  description = "The mask mesh."
                 }
               }
             }
