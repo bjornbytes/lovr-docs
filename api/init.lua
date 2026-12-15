@@ -42897,9 +42897,10 @@ return {
             {
               name = "overlapShape",
               summary = "Find colliders that overlap a shape.",
-              description = "Places a shape in the World, returning any shapes it intersects.\n\nA tag filter can be given to filter out shapes by their collider's tag:\n\n- Use nil to skip filtering.\n- Pass a tag name to only return shapes whose collider has that tag.\n- Pass a tag name with a ~ in front of it to exclude colliders with that tag.\n- Pass multiple tags separated by spaces to include multiple tags (works with ~ too).\n\nProvide an optional callback to call for each shape detected.  If the callbacks nil, this function returns the first shape detected.  In either case this function returns the shape, the hit position, and a penetration vector.  The penetration vector represents the direction and distance the shape would need to move so that it is no longer colliding with the input shape.",
+              description = "Places a shape in the World, returning any shapes it intersects.\n\nA tag filter can be given to filter out shapes by their collider's tag:\n\n- Use nil to skip filtering.\n- Pass a tag name to only check shapes whose collider has that tag.\n- Pass a tag name with a ~ in front of it to exclude colliders with that tag.\n- Pass multiple tags separated by spaces to include multiple tags (works with ~ too).\n\nProvide an optional callback to call for each shape detected.  The callback can be left off, in which case the \"most overlapping\" shape will be returned.",
               key = "World:overlapShape",
               module = "lovr.physics",
+              notes = "The normal vector is the direction the hit shape would need to move out of the collision, along the shortest path.  The `depth` is the distance it would need to move along the normal.\n\nThe callback function is given a collider, a shape, a hit point, a normal vector, a triangle index, and a depth value:\n\n    function(collider, shape, x, y, z, nx, ny, nz, tri, depth)\n      return depth\n    end\n\nThe callback can return a depth value to limit the range of further hits.  For example:\n\n- Returning a huge number like `math.huge` will stop looking for overlaps and return\n  immediately, since nothing can overlap more than that.  This is useful if you're filtering for\n  specific criteria, and only care about whether anything matches.\n- Returning `-math.huge` will call the callback for all hits, since everything overlaps more\n  than that.\n- Returning `depth` will ignore any potential hits that overlap less than `depth`, efficiently\n  returning the closest shape with the most overlap.  This is the default behavior if no\n  callback is provided.\n\nThis function will detect sensors and sleeping colliders, but will not hit disabled colliders.",
               related = {
                 "World:shapecast",
                 "World:raycast",
@@ -42963,7 +42964,56 @@ return {
                     {
                       name = "callback",
                       type = "function",
-                      description = "The callback to call for each intersection detected."
+                      description = "The callback to call for each overlap detected (see notes).",
+                      arguments = {
+                        {
+                          name = "collider",
+                          type = "Collider"
+                        },
+                        {
+                          name = "shape",
+                          type = "Shape"
+                        },
+                        {
+                          name = "x",
+                          type = "number"
+                        },
+                        {
+                          name = "y",
+                          type = "number"
+                        },
+                        {
+                          name = "z",
+                          type = "number"
+                        },
+                        {
+                          name = "nx",
+                          type = "number"
+                        },
+                        {
+                          name = "ny",
+                          type = "number"
+                        },
+                        {
+                          name = "nz",
+                          type = "number"
+                        },
+                        {
+                          name = "triangle",
+                          type = "number?"
+                        },
+                        {
+                          name = "depth",
+                          type = "number"
+                        }
+                      },
+                      returns = {
+                        {
+                          name = "limit",
+                          type = "number",
+                          default = "-math.huge"
+                        }
+                      }
                     }
                   },
                   returns = {}
@@ -42999,7 +43049,56 @@ return {
                     {
                       name = "callback",
                       type = "function",
-                      description = "The callback to call for each intersection detected."
+                      description = "The callback to call for each overlap detected (see notes).",
+                      arguments = {
+                        {
+                          name = "collider",
+                          type = "Collider"
+                        },
+                        {
+                          name = "shape",
+                          type = "Shape"
+                        },
+                        {
+                          name = "x",
+                          type = "number"
+                        },
+                        {
+                          name = "y",
+                          type = "number"
+                        },
+                        {
+                          name = "z",
+                          type = "number"
+                        },
+                        {
+                          name = "nx",
+                          type = "number"
+                        },
+                        {
+                          name = "ny",
+                          type = "number"
+                        },
+                        {
+                          name = "nz",
+                          type = "number"
+                        },
+                        {
+                          name = "triangle",
+                          type = "number?"
+                        },
+                        {
+                          name = "depth",
+                          type = "number"
+                        }
+                      },
+                      returns = {
+                        {
+                          name = "limit",
+                          type = "number",
+                          default = "-math.huge"
+                        }
+                      }
                     }
                   },
                   returns = {}
@@ -43061,8 +43160,8 @@ return {
                   returns = {
                     {
                       name = "collider",
-                      type = "Collider",
-                      description = "The collider that was hit."
+                      type = "Collider?",
+                      description = "The collider that was hit, or `nil` if nothing was hit."
                     },
                     {
                       name = "shape",
@@ -43087,22 +43186,27 @@ return {
                     {
                       name = "nx",
                       type = "number",
-                      description = "The x component of the penetration vector."
+                      description = "The x component of the normal vector."
                     },
                     {
                       name = "ny",
                       type = "number",
-                      description = "The y component of the penetration vector."
+                      description = "The y component of the normal vector."
                     },
                     {
                       name = "nz",
                       type = "number",
-                      description = "The z component of the penetration vector."
+                      description = "The z component of the normal vector."
                     },
                     {
                       name = "triangle",
                       type = "number?",
-                      description = "The index of the triangle that was overlapping, or nil if a MeshShape was not hit."
+                      description = "The index of the triangle that was overlapping (only present for `MeshShape` hits)."
+                    },
+                    {
+                      name = "depth",
+                      type = "number",
+                      description = "How much the shapes are overlapping."
                     }
                   }
                 },
@@ -43138,8 +43242,8 @@ return {
                   returns = {
                     {
                       name = "collider",
-                      type = "Collider",
-                      description = "The collider that was hit."
+                      type = "Collider?",
+                      description = "The collider that was hit, or `nil` if nothing was hit."
                     },
                     {
                       name = "shape",
@@ -43164,22 +43268,27 @@ return {
                     {
                       name = "nx",
                       type = "number",
-                      description = "The x component of the penetration vector."
+                      description = "The x component of the normal vector."
                     },
                     {
                       name = "ny",
                       type = "number",
-                      description = "The y component of the penetration vector."
+                      description = "The y component of the normal vector."
                     },
                     {
                       name = "nz",
                       type = "number",
-                      description = "The z component of the penetration vector."
+                      description = "The z component of the normal vector."
                     },
                     {
                       name = "triangle",
                       type = "number?",
-                      description = "The index of the triangle that was overlapping, or nil if a MeshShape was not hit."
+                      description = "The index of the triangle that was overlapping (only present for `MeshShape` hits)."
+                    },
+                    {
+                      name = "depth",
+                      type = "number",
+                      description = "How much the shapes are overlapping."
                     }
                   }
                 }
@@ -43486,7 +43595,7 @@ return {
               description = "Traces a ray through the world and calls a function for each collider that was hit.\n\nThe callback can be left off, in which case the closest hit will be returned.",
               key = "World:raycast",
               module = "lovr.physics",
-              notes = "The callback function is passed a collider, a shape, a world-space point, a world-space normal, a triangle index, and a fraction:\n\n    function(collider, shape, x, y, z, nx, ny, nz, tri, fraction)\n      return fraction\n    end\n\nThe callback can return a fraction value used to limit the range of further hits.  For example:\n\n- Returning 0.0 will abort the raycast and ignore all other hits.\n- Returning 1.0 will call the callback for all hits.\n- Returning `fraction` will return successively closer hits.\n\nRaycasts will hit sensors and sleeping colliders, but will not hit disabled colliders.",
+              notes = "The callback function is given a collider, a shape, a world-space point, a world-space normal, a triangle index, and a fraction:\n\n    function(collider, shape, x, y, z, nx, ny, nz, tri, fraction)\n      return fraction\n    end\n\nThe callback can return a fraction value used to limit the range of further hits.  For example:\n\n- Returning 0.0 will abort the raycast and ignore all other hits.\n- Returning 1.0 will call the callback for all hits.\n- Returning `fraction` will return successively closer hits.\n\nRaycasts will hit sensors and sleeping colliders, but will not hit disabled colliders.",
               related = {
                 "Shape:raycast",
                 "World:shapecast",
@@ -43571,7 +43680,7 @@ return {
                         },
                         {
                           name = "triangle",
-                          type = "number"
+                          type = "number?"
                         },
                         {
                           name = "fraction",
@@ -43645,7 +43754,7 @@ return {
                         },
                         {
                           name = "triangle",
-                          type = "number"
+                          type = "number?"
                         },
                         {
                           name = "fraction",
