@@ -5472,6 +5472,25 @@ return {
           extends = "Object",
           methods = {
             {
+              name = "clear",
+              summary = "Clear the Blob to zero.",
+              description = "Clears the data in the Blob to zero.",
+              key = "Blob:clear",
+              module = "lovr.data",
+              related = {
+                "Blob:setData",
+                "Blob:getSize",
+                "Buffer:clear",
+                "Texture:clear"
+              },
+              variants = {
+                {
+                  arguments = {},
+                  returns = {}
+                }
+              }
+            },
+            {
               name = "getF32",
               summary = "Unpack 32-bit floating point numbers from the Blob.",
               description = "Returns 32-bit floating point numbers from the data in the Blob.",
