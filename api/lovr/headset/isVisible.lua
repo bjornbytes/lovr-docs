@@ -11,12 +11,21 @@ return {
     visible = {
       type = 'boolean',
       description = 'Whether the application is visible.'
+    },
+    mainVisible = {
+      type = 'boolean',
+      description = [[
+        When using `t.headset.overlay` to run as an overlay, this indicates whether the main
+        application is visible.  Use this to control the visibility of the overlay based on whether
+        another application is running.  If LÖVR isn't running as an overlay, this will always be
+        `true`.
+      ]]
     }
   },
   variants = {
     {
       arguments = {},
-      returns = { 'visible' }
+      returns = { 'visible', 'mainVisible' }
     }
   },
   notes = [[

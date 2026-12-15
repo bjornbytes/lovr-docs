@@ -29045,6 +29045,11 @@ return {
                   name = "visible",
                   type = "boolean",
                   description = "Whether the application is visible."
+                },
+                {
+                  name = "mainVisible",
+                  type = "boolean",
+                  description = "When using `t.headset.overlay` to run as an overlay, this indicates whether the main application is visible.  Use this to control the visibility of the overlay based on whether another application is running.  If LÖVR isn't running as an overlay, this will always be `true`."
                 }
               }
             }
