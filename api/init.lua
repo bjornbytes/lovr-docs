@@ -30804,11 +30804,11 @@ return {
               }
             },
             {
-              description = "A table can also be used.",
+              description = "Colors can be given as a table with numeric keys or x/y/z/w keys.",
               arguments = {
                 {
                   name = "color",
-                  type = "{number}",
+                  type = "table",
                   description = "A table containing the components of a gamma-space color."
                 }
               },
@@ -30832,6 +30832,32 @@ return {
                   name = "a",
                   type = "number?",
                   description = "An optional alpha component (returned unchanged)."
+                }
+              }
+            },
+            {
+              arguments = {
+                {
+                  name = "vector",
+                  type = "vector",
+                  description = "A vector containing a color."
+                }
+              },
+              returns = {
+                {
+                  name = "lr",
+                  type = "number",
+                  description = "The red component of the resulting linear-space color."
+                },
+                {
+                  name = "lg",
+                  type = "number",
+                  description = "The green component of the resulting linear-space color."
+                },
+                {
+                  name = "lb",
+                  type = "number",
+                  description = "The blue component of the resulting linear-space color."
                 }
               }
             },
@@ -30932,12 +30958,43 @@ return {
               }
             },
             {
-              description = "A table can also be used.",
+              description = "Colors can be given as a table with numeric keys or x/y/z/w keys.",
               arguments = {
                 {
                   name = "color",
-                  type = "{number}",
+                  type = "table",
                   description = "A table containing the components of a linear-space color."
+                }
+              },
+              returns = {
+                {
+                  name = "gr",
+                  type = "number",
+                  description = "The red component of the resulting gamma-space color."
+                },
+                {
+                  name = "gg",
+                  type = "number",
+                  description = "The green component of the resulting gamma-space color."
+                },
+                {
+                  name = "gb",
+                  type = "number",
+                  description = "The blue component of the resulting gamma-space color."
+                },
+                {
+                  name = "a",
+                  type = "number?",
+                  description = "An optional alpha component (returned unchanged)."
+                }
+              }
+            },
+            {
+              arguments = {
+                {
+                  name = "vector",
+                  type = "vector",
+                  description = "A vector containing a color."
                 }
               },
               returns = {

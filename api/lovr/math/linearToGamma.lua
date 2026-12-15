@@ -20,8 +20,12 @@ return {
       description = 'An optional alpha component (returned unchanged).'
     },
     color = {
-      type = '{number}',
+      type = 'table',
       description = 'A table containing the components of a linear-space color.'
+    },
+    vector = {
+      type = 'vector',
+      description = 'A vector containing a color.'
     },
     x = {
       type = 'number',
@@ -56,8 +60,12 @@ return {
       returns = { 'gr', 'gg', 'gb', 'a' }
     },
     {
-      description = 'A table can also be used.',
+      description = 'Colors can be given as a table with numeric keys or x/y/z/w keys.',
       arguments = { 'color' },
+      returns = { 'gr', 'gg', 'gb', 'a' }
+    },
+    {
+      arguments = { 'vector' },
       returns = { 'gr', 'gg', 'gb', 'a' }
     },
     {

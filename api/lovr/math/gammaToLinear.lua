@@ -20,8 +20,12 @@ return {
       description = 'An optional alpha component (returned unchanged).'
     },
     color = {
-      type = '{number}',
+      type = 'table',
       description = 'A table containing the components of a gamma-space color.'
+    },
+    vector = {
+      type = 'vector',
+      description = 'A vector containing a color.'
     },
     x = {
       type = 'number',
@@ -56,9 +60,13 @@ return {
       returns = { 'lr', 'lg', 'lb', 'a' }
     },
     {
-      description = 'A table can also be used.',
+      description = 'Colors can be given as a table with numeric keys or x/y/z/w keys.',
       arguments = { 'color' },
       returns = { 'lr', 'lg', 'lb', 'a' }
+    },
+    {
+      arguments = { 'vector' },
+      returns = { 'lr', 'lg', 'lb' }
     },
     {
       description = 'Convert a single color channel.',
