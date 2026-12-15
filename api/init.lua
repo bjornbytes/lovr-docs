@@ -15912,10 +15912,10 @@ return {
             {
               name = "getLines",
               summary = "Wrap a string into a sequence of lines.",
-              description = "Returns a table of wrapped lines for a piece of text, given a line length limit.\n\nBy default the units for `limit` are in meters.  If text is being drawn with scale applied, make sure the scale is also applied to the `limit`.",
+              description = "Returns a table of wrapped lines for a piece of text, given a line length limit.\n\nBy default the units for `wrap` are in meters.  If text is being drawn with scale applied, make sure the scale is also applied to the `wrap`.",
               key = "Font:getLines",
               module = "lovr.graphics",
-              notes = "The font's pixel density is incorporated into the limit.  So if the font's pixel density is changed to 1 (changing the font's units to pixels), the `limit` will be in pixels as well.",
+              notes = "The font's pixel density is incorporated into the limit.  So if the font's pixel density is changed to 1 (changing the font's units to pixels), then `wrap` will be in pixels as well.",
               related = {
                 "Font:getWidth",
                 "Font:getHeight",
@@ -15931,8 +15931,8 @@ return {
                     },
                     {
                       name = "wrap",
-                      type = "number",
-                      description = "The line length to wrap at."
+                      type = "number?",
+                      description = "The line length to wrap at, or `nil` for no wrapping."
                     }
                   },
                   returns = {
@@ -15952,8 +15952,8 @@ return {
                     },
                     {
                       name = "wrap",
-                      type = "number",
-                      description = "The line length to wrap at."
+                      type = "number?",
+                      description = "The line length to wrap at, or `nil` for no wrapping."
                     }
                   },
                   returns = {
