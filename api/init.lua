@@ -5905,6 +5905,47 @@ return {
               }
             },
             {
+              name = "setData",
+              summary = "Copy data from another Blob to this one.",
+              description = "Copies data from another Blob to this one.",
+              key = "Blob:setData",
+              module = "lovr.data",
+              related = {
+                "Blob:clear",
+                "Blob:getSize",
+                "Blob:getPointer"
+              },
+              variants = {
+                {
+                  arguments = {
+                    {
+                      name = "source",
+                      type = "Blob",
+                      description = "The Blob to copy from."
+                    },
+                    {
+                      name = "offset",
+                      type = "number",
+                      description = "An offset in the destination Blob to copy the data to, in bytes.",
+                      default = "0"
+                    },
+                    {
+                      name = "sourceOffset",
+                      type = "number",
+                      description = "An offset in the source Blob to copy the data from, in bytes.",
+                      default = "0"
+                    },
+                    {
+                      name = "size",
+                      type = "number?",
+                      description = "The number of bytes to copy.  By default, this function will copy as much data as possible, based on the sizes of the Blobs and the offset arguments."
+                    }
+                  },
+                  returns = {}
+                }
+              }
+            },
+            {
               name = "setF32",
               summary = "Write 32-bit floating point numbers to the Blob.",
               description = "Writes 32-bit floating point numbers to the Blob.",
