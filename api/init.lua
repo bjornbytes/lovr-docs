@@ -38599,6 +38599,52 @@ return {
                   }
                 }
               }
+            },
+            {
+              name = "setScale",
+              summary = "Set the scale of the ConvexShape.",
+              description = "Sets the scale of the ConvexShape.",
+              key = "ConvexShape:setScale",
+              module = "lovr.physics",
+              notes = "This changes the mass of the shape.  If the shape is attached to a collider with automatic mass enabled, the mass properties of the collider will update as well.\n\nChanging shapes can make the physics engine explode since it can cause objects to overlap in unnatural ways.",
+              related = {
+                "lovr.physics.newConvexShape"
+              },
+              variants = {
+                {
+                  arguments = {
+                    {
+                      name = "sx",
+                      type = "number",
+                      description = "The new x scale.",
+                      default = "1"
+                    },
+                    {
+                      name = "sy",
+                      type = "number",
+                      description = "The new y scale.",
+                      default = "sx"
+                    },
+                    {
+                      name = "sz",
+                      type = "number",
+                      description = "The new z scale.",
+                      default = "sx"
+                    }
+                  },
+                  returns = {}
+                },
+                {
+                  arguments = {
+                    {
+                      name = "scale",
+                      type = "vector",
+                      description = "The new scale."
+                    }
+                  },
+                  returns = {}
+                }
+              }
             }
           }
         },
@@ -39687,6 +39733,52 @@ return {
                       description = "The scale."
                     }
                   }
+                }
+              }
+            },
+            {
+              name = "setScale",
+              summary = "Set the scale of the MeshShape.",
+              description = "Sets the scale of the MeshShape.",
+              key = "MeshShape:setScale",
+              module = "lovr.physics",
+              notes = "This changes the mass of the shape.  If the shape is attached to a collider with automatic mass enabled, the mass properties of the collider will update as well.\n\nChanging shapes can make the physics engine explode since it can cause objects to overlap in unnatural ways.",
+              related = {
+                "lovr.physics.newMeshShape"
+              },
+              variants = {
+                {
+                  arguments = {
+                    {
+                      name = "sx",
+                      type = "number",
+                      description = "The new x scale.",
+                      default = "1"
+                    },
+                    {
+                      name = "sy",
+                      type = "number",
+                      description = "The new y scale.",
+                      default = "sx"
+                    },
+                    {
+                      name = "sz",
+                      type = "number",
+                      description = "The new z scale.",
+                      default = "sx"
+                    }
+                  },
+                  returns = {}
+                },
+                {
+                  arguments = {
+                    {
+                      name = "scale",
+                      type = "vector",
+                      description = "The new scale."
+                    }
+                  },
+                  returns = {}
                 }
               }
             }
