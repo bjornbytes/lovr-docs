@@ -13111,6 +13111,11 @@ return {
                       description = "Whether `Raytracer` is supported."
                     },
                     {
+                      name = "shaderDrawParameters",
+                      type = "boolean",
+                      description = "Whether the `BaseInstance`, `BaseVertex`, and `DrawIndex` shader variables are supported."
+                    },
+                    {
                       name = "indirectDrawFirstInstance",
                       type = "boolean",
                       description = "Whether indirect draws can set the firstInstance property of buffer memory to something other than zero."
