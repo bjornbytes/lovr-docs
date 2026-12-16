@@ -8986,6 +8986,195 @@ return {
               }
             },
             {
+              name = "getTriangles",
+              summary = "Get the triangles in the model.",
+              description = "Returns the triangles in the model, or one of the meshes in the model.\n\nTriangles are returned as a list of vertices and a list of indices.  Vertices are returned as a flat table of numbers, with 3 numbers for each vertex's x/y/z coordinates.  Indices are returned as a flat table of 1-based triangle indices, with every 3 indices forming a triangle.\n\nWhen no mesh is given, triangles from all meshes attached to nodes are returned, with the node transforms applied to the vertex positions.  If a mesh is given, only triangles from that mesh are returned, and an optional transform can be applied to the vertices.\n\nThe main reason this function exists is to conveniently send triangles to mesh-accepting functions, such as `lovr.audio.newAudioMesh` and `lovr.physics.newMeshShape`.",
+              key = "ModelData:getTriangles",
+              module = "lovr.data",
+              notes = "If a mesh has any parts that use a draw mode other than `triangles`, those parts will be ignored.",
+              related = {
+                "ModelData:getMeshVertex",
+                "ModelData:getMeshIndex",
+                "ModelData:getMeshDrawMode"
+              },
+              variants = {
+                {
+                  description = "Get the triangles for the whole model.",
+                  arguments = {},
+                  returns = {
+                    {
+                      name = "vertices",
+                      type = "{number}",
+                      description = "A table of vertex positions, with 3 numbers for each vertex."
+                    },
+                    {
+                      name = "indices",
+                      type = "{number}",
+                      description = "A table of triangle indices.  Each value is a 1-based index into the `vertices` table, and every 3 indices form a triangle."
+                    }
+                  }
+                },
+                {
+                  description = "Get the triangles for a single mesh.",
+                  arguments = {
+                    {
+                      name = "mesh",
+                      type = "number?",
+                      description = "The mesh to get triangles of, or nil to get all of the triangles in the model."
+                    }
+                  },
+                  returns = {
+                    {
+                      name = "vertices",
+                      type = "{number}",
+                      description = "A table of vertex positions, with 3 numbers for each vertex."
+                    },
+                    {
+                      name = "indices",
+                      type = "{number}",
+                      description = "A table of triangle indices.  Each value is a 1-based index into the `vertices` table, and every 3 indices form a triangle."
+                    }
+                  }
+                },
+                {
+                  description = "Get the triangles for a single mesh, using numbers for the transform.",
+                  arguments = {
+                    {
+                      name = "mesh",
+                      type = "number?",
+                      description = "The mesh to get triangles of, or nil to get all of the triangles in the model."
+                    },
+                    {
+                      name = "x",
+                      type = "number",
+                      description = "The x component of the translation."
+                    },
+                    {
+                      name = "y",
+                      type = "number",
+                      description = "The y component of the translation."
+                    },
+                    {
+                      name = "z",
+                      type = "number",
+                      description = "The z component of the translation."
+                    },
+                    {
+                      name = "sx",
+                      type = "number",
+                      description = "The x component of the scale."
+                    },
+                    {
+                      name = "sy",
+                      type = "number",
+                      description = "The y component of the scale."
+                    },
+                    {
+                      name = "sz",
+                      type = "number",
+                      description = "The z component of the scale."
+                    },
+                    {
+                      name = "angle",
+                      type = "number",
+                      description = "The amount to rotate the vertices by, in radians."
+                    },
+                    {
+                      name = "ax",
+                      type = "number",
+                      description = "The x component of the axis of rotation."
+                    },
+                    {
+                      name = "ay",
+                      type = "number",
+                      description = "The y component of the axis of rotation."
+                    },
+                    {
+                      name = "az",
+                      type = "number",
+                      description = "The z component of the axis of rotation."
+                    }
+                  },
+                  returns = {
+                    {
+                      name = "vertices",
+                      type = "{number}",
+                      description = "A table of vertex positions, with 3 numbers for each vertex."
+                    },
+                    {
+                      name = "indices",
+                      type = "{number}",
+                      description = "A table of triangle indices.  Each value is a 1-based index into the `vertices` table, and every 3 indices form a triangle."
+                    }
+                  }
+                },
+                {
+                  description = "Get the triangles for a single mesh, using vectors for the transform.",
+                  arguments = {
+                    {
+                      name = "mesh",
+                      type = "number?",
+                      description = "The mesh to get triangles of, or nil to get all of the triangles in the model."
+                    },
+                    {
+                      name = "position",
+                      type = "vector",
+                      description = "The translation to apply."
+                    },
+                    {
+                      name = "scale",
+                      type = "vector",
+                      description = "The scale to apply."
+                    },
+                    {
+                      name = "orientation",
+                      type = "quaternion",
+                      description = "The orientation to apply."
+                    }
+                  },
+                  returns = {
+                    {
+                      name = "vertices",
+                      type = "{number}",
+                      description = "A table of vertex positions, with 3 numbers for each vertex."
+                    },
+                    {
+                      name = "indices",
+                      type = "{number}",
+                      description = "A table of triangle indices.  Each value is a 1-based index into the `vertices` table, and every 3 indices form a triangle."
+                    }
+                  }
+                },
+                {
+                  description = "Get the triangles for a single mesh, using a matrix for the transform.",
+                  arguments = {
+                    {
+                      name = "mesh",
+                      type = "number?",
+                      description = "The mesh to get triangles of, or nil to get all of the triangles in the model."
+                    },
+                    {
+                      name = "transform",
+                      type = "Mat4",
+                      description = "The transform to apply to the vertices."
+                    }
+                  },
+                  returns = {
+                    {
+                      name = "vertices",
+                      type = "{number}",
+                      description = "A table of vertex positions, with 3 numbers for each vertex."
+                    },
+                    {
+                      name = "indices",
+                      type = "{number}",
+                      description = "A table of triangle indices.  Each value is a 1-based index into the `vertices` table, and every 3 indices form a triangle."
+                    }
+                  }
+                }
+              }
+            },
+            {
               name = "getWidth",
               summary = "Get the width of the model.",
               description = "Returns the width of the model, computed from its axis-aligned bounding box.",
@@ -9080,6 +9269,7 @@ return {
                 "ModelData:getMeshIndexCount",
                 "ModelData:getMeshVertex",
                 "ModelData:getMeshIndex",
+                "ModelData:getTriangles",
                 "ModelData:getMeshPartCount",
                 "ModelData:getMeshDrawMode",
                 "ModelData:getMeshDrawRange",

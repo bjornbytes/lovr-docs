@@ -39,6 +39,7 @@ return {
         'ModelData:getMeshIndexCount',
         'ModelData:getMeshVertex',
         'ModelData:getMeshIndex',
+        'ModelData:getTriangles',
         'ModelData:getMeshPartCount',
         'ModelData:getMeshDrawMode',
         'ModelData:getMeshDrawRange',
