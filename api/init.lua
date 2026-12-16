@@ -14539,7 +14539,7 @@ return {
           description = "Loads a 3D model from a file.  Currently, OBJ, glTF, and binary STL files are supported.",
           key = "lovr.graphics.newModel",
           module = "lovr.graphics",
-          notes = "Currently, the following features are not supported by the model importer:\n\n- glTF: Only the default scene is loaded.\n- glTF: Currently, each skin in a Model can have up to 256 joints.\n- glTF: Meshes can't appear multiple times in the node hierarchy with different skins, they need\n  to use 1 skin consistently.\n- glTF: `KHR_texture_transform` is supported, but all textures in a material will use the same\n  transform.\n- STL: ASCII STL files are not supported.\n\nDiffuse and emissive textures will be loaded using sRGB encoding, all other textures will be loaded as linear.\n\nLoading a model file will fail if the asset references textures or other files using absolute paths.  Relative paths should be used instead, and will be relative to the model file within the virtual filesystem.",
+          notes = "Diffuse and emissive textures will be loaded using sRGB encoding, all other textures will be loaded as linear.",
           related = {
             "lovr.data.newModelData",
             "Pass:draw"
@@ -19718,6 +19718,7 @@ return {
               }
             }
           },
+          notes = "LÖVR supports the following glTF extensions:\n\n- `KHR_emissive_strength`\n- `KHR_texture_transform` (all textures in a material will use the same transform)\n- `EXT_texture_astc`\n\nCurrently, the following restrictions apply to the model loader:\n\n- glTF: Only the default scene is loaded.\n- glTF: Currently, each skin in a Model can have up to 256 joints.\n- glTF: Meshes can't appear multiple times in the node hierarchy with different skins, they need\n  to use 1 skin consistently.\n- STL: ASCII STL files are not supported.\n\nIf there are any missing glTF features you'd like to have, please open an issue!",
           sections = {
             {
               name = "Nodes",

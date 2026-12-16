@@ -120,5 +120,22 @@ return {
         'Model:getMesh'
       }
     }
-  }
+  },
+  notes = [[
+    LÖVR supports the following glTF extensions:
+
+    - `KHR_emissive_strength`
+    - `KHR_texture_transform` (all textures in a material will use the same transform)
+    - `EXT_texture_astc`
+
+    Currently, the following restrictions apply to the model loader:
+
+    - glTF: Only the default scene is loaded.
+    - glTF: Currently, each skin in a Model can have up to 256 joints.
+    - glTF: Meshes can't appear multiple times in the node hierarchy with different skins, they need
+      to use 1 skin consistently.
+    - STL: ASCII STL files are not supported.
+
+    If there are any missing glTF features you'd like to have, please open an issue!
+  ]]
 }
