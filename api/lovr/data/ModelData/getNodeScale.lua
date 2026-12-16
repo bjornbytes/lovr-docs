@@ -1,10 +1,17 @@
 return {
-  summary = 'Get the local scale of a node.',
-  description = 'Returns local scale of a node, relative to its parent.',
+  summary = 'Get the scale of a node.',
+  description = 'Returns the scale of a node.',
   arguments = {
     node = {
       type = 'string | number',
       description = 'The name or index of a node.'
+    },
+    origin = {
+      type = 'OriginType',
+      default = [['root']],
+      description = [[
+        Whether the scale should be returned relative to the root node or the node's parent.
+      ]]
     }
   },
   returns = {
@@ -23,7 +30,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node' },
+      arguments = { 'node', 'space' },
       returns = { 'sx', 'sy', 'sz' }
     }
   },

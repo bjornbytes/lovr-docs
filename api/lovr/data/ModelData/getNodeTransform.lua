@@ -1,12 +1,17 @@
 return {
-  summary = 'Get the local transform of a node.',
-  description = [[
-    Returns local transform (position, orientation, and scale) of a node, relative to its parent.
-  ]],
+  summary = 'Get the transform of a node.',
+  description = 'Returns the transform (position, orientation, and scale) of a node.',
   arguments = {
     node = {
       type = 'string | number',
       description = 'The name or index of a node.'
+    },
+    origin = {
+      type = 'OriginType',
+      default = [['root']],
+      description = [[
+        Whether the scale should be returned relative to the root node or the node's parent.
+      ]]
     }
   },
   returns = {
@@ -53,7 +58,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node' },
+      arguments = { 'node', 'space' },
       returns = { 'x', 'y', 'z', 'sx', 'sy', 'sz', 'angle', 'ax', 'ay', 'az' }
     }
   },

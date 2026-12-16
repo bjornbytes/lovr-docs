@@ -1,10 +1,17 @@
 return {
-  summary = 'Get the local orientation of a node.',
-  description = 'Returns local orientation of a node, relative to its parent.',
+  summary = 'Get the orientation of a node.',
+  description = 'Returns the orientation of a node.',
   arguments = {
     node = {
       type = 'string | number',
       description = 'The name or index of a node.'
+    },
+    origin = {
+      type = 'OriginType',
+      default = [['root']],
+      description = [[
+        Whether the orientation should be returned relative to the root node or the node's parent.
+      ]]
     }
   },
   returns = {
@@ -27,7 +34,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node' },
+      arguments = { 'node', 'space' },
       returns = { 'angle', 'ax', 'ay', 'az' }
     }
   },

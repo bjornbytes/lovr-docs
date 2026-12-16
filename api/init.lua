@@ -8523,8 +8523,8 @@ return {
             },
             {
               name = "getNodeOrientation",
-              summary = "Get the local orientation of a node.",
-              description = "Returns local orientation of a node, relative to its parent.",
+              summary = "Get the orientation of a node.",
+              description = "Returns the orientation of a node.",
               key = "ModelData:getNodeOrientation",
               module = "lovr.data",
               related = {
@@ -8599,8 +8599,8 @@ return {
             },
             {
               name = "getNodePose",
-              summary = "Get the local pose of a node.",
-              description = "Returns local pose (position and orientation) of a node, relative to its parent.",
+              summary = "Get the pose of a node.",
+              description = "Returns the pose (position and orientation) of a node.",
               key = "ModelData:getNodePose",
               module = "lovr.data",
               related = {
@@ -8660,8 +8660,8 @@ return {
             },
             {
               name = "getNodePosition",
-              summary = "Get the local position of a node.",
-              description = "Returns local position of a node, relative to its parent.",
+              summary = "Get the position of a node.",
+              description = "Returns the position of a node.",
               key = "ModelData:getNodePosition",
               module = "lovr.data",
               related = {
@@ -8677,6 +8677,12 @@ return {
                       name = "node",
                       type = "string | number",
                       description = "The name or index of a node."
+                    },
+                    {
+                      name = "space",
+                      type = "OriginType",
+                      description = "Whether the position should be returned relative to the root node or the node's parent.",
+                      default = "'root'"
                     }
                   },
                   returns = {
@@ -8701,8 +8707,8 @@ return {
             },
             {
               name = "getNodeScale",
-              summary = "Get the local scale of a node.",
-              description = "Returns local scale of a node, relative to its parent.",
+              summary = "Get the scale of a node.",
+              description = "Returns the scale of a node.",
               key = "ModelData:getNodeScale",
               module = "lovr.data",
               related = {
@@ -8801,8 +8807,8 @@ return {
             },
             {
               name = "getNodeTransform",
-              summary = "Get the local transform of a node.",
-              description = "Returns local transform (position, orientation, and scale) of a node, relative to its parent.",
+              summary = "Get the transform of a node.",
+              description = "Returns the transform (position, orientation, and scale) of a node.",
               key = "ModelData:getNodeTransform",
               module = "lovr.data",
               notes = "For best results when animating, it's recommended to keep the 3 components of the scale the same.",

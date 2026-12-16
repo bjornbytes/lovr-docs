@@ -1,10 +1,17 @@
 return {
-  summary = 'Get the local position of a node.',
-  description = 'Returns local position of a node, relative to its parent.',
+  summary = 'Get the position of a node.',
+  description = 'Returns the position of a node.',
   arguments = {
     node = {
       type = 'string | number',
       description = 'The name or index of a node.'
+    },
+    space = {
+      type = 'OriginType',
+      default = [['root']],
+      description = [[
+        Whether the position should be returned relative to the root node or the node's parent.
+      ]]
     }
   },
   returns = {
@@ -23,7 +30,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node' },
+      arguments = { 'node', 'space' },
       returns = { 'x', 'y', 'z' }
     }
   },
