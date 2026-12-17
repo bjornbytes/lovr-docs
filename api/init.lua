@@ -10,7 +10,7 @@ return {
       examples = {
         {
           description = "A noop conf.lua that sets all configuration settings to their defaults:",
-          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.supersample = false\n  t.headset.seated = false\n  t.headset.stencil = false\n  t.headset.antialias = true\n  t.headset.hdr = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
+          code = "function lovr.conf(t)\n\n  -- Set the project version and identity\n  t.version = '0.19.0'\n  t.identity = 'default'\n\n  -- Set save directory precedence\n  t.saveprecedence = true\n\n  -- Enable or disable different modules\n  t.modules.audio = true\n  t.modules.data = true\n  t.modules.event = true\n  t.modules.graphics = true\n  t.modules.headset = true\n  t.modules.math = true\n  t.modules.physics = true\n  t.modules.system = true\n  t.modules.thread = true\n  t.modules.timer = true\n\n  -- Audio\n  t.audio.debug = false\n  t.audio.samplerate = 48000\n  t.audio.start = true\n  t.audio.reverb.type = 'convolution'\n  t.audio.reverb.rays = 4096\n  t.audio.reverb.bounces = 4\n  t.audio.reverb.duration = 2\n  t.audio.reverb.rate = .1\n\n  -- Graphics\n  t.graphics.debug = false\n  t.graphics.vsync = true\n  t.graphics.stencil = false\n  t.graphics.antialias = true\n  t.graphics.lowpower = false\n  t.graphics.hdr = false\n  t.graphics.shadercache = true\n\n  -- Headset settings\n  t.headset.connect = true\n  t.headset.start = true\n  t.headset.debug = false\n  t.headset.stencil = false\n  t.headset.antialias = true\n  t.headset.hdr = false\n  t.headset.supersample = false\n  t.headset.dynamicresolution = false\n  t.headset.compressedfoveation = false\n  t.headset.submitdepth = true\n  t.headset.overlay = false\n  t.headset.window.width = 0\n  t.headset.window.height = 0\n  t.headset.window.depth = 0\n  t.headset.window.fullscreen = true\n  t.headset.origin = 'floor'\n  t.headset.controllerskeleton = 'controller'\n\n  -- Math settings\n  t.math.globals = true\n\n  -- Thread settings\n  t.thread.workers = -1\n\n  -- Configure the desktop window\n  t.window.width = 1080\n  t.window.height = 600\n  t.window.centered = true\n  t.window.fullscreen = false\n  t.window.resizable = false\n  t.window.title = 'LÖVR'\n  t.window.icon = nil\nend"
         }
       },
       notes = "Disabling unused modules can improve startup time.\n\n`t.window` can be set to nil to avoid creating the window.  The window can later be opened manually using `lovr.system.openWindow`.\n\nEnabling the `t.graphics.debug` flag will add additional error checks and will send messages from the GPU driver to the `lovr.log` callback.  This will decrease performance but can help provide information on performance problems or other bugs.  It will also cause `lovr.graphics.newShader` to embed debugging information in shaders which allows inspecting variables and stepping through shaders line-by-line in tools like RenderDoc.\n\n`t.graphics.debug` can also be enabled using the `--graphics-debug` command line option.",
@@ -209,14 +209,9 @@ return {
                       description = "Whether a VR session should begin at startup."
                     },
                     {
-                      name = "supersample",
-                      type = "number",
-                      description = "A scaling factor to apply to the headset texture.  Can be any positive floating point number, which gets multiplied by the default texture resolution.  A value greater than 1 improves visual quality but reduces performance.  Can also be a boolean, where \"true\" means \"2.0\"."
-                    },
-                    {
-                      name = "seated",
+                      name = "debug",
                       type = "boolean",
-                      description = "Whether <a data-key=\"lovr.headset.isSeated\">seated mode</a> should be used instead of standing, changing the headset coordinate space to place y=0 at eye level."
+                      description = "Enable additional OpenXR debug logging."
                     },
                     {
                       name = "stencil",
@@ -234,6 +229,21 @@ return {
                       description = "Whether the (**super experimental**) HDR mode should be enabled.  See `lovr.headset.isHDR`."
                     },
                     {
+                      name = "supersample",
+                      type = "number",
+                      description = "A scaling factor to apply to the headset texture.  Can be any positive floating point number, which gets multiplied by the default texture resolution.  A value greater than 1 improves visual quality but reduces performance.  Can also be a boolean, where \"true\" means \"2.0\"."
+                    },
+                    {
+                      name = "dynamicresolution",
+                      type = "boolean",
+                      description = "Enables dynamic resolution when supported, which will scale the viewport of the headset pass dynamically based on GPU usage."
+                    },
+                    {
+                      name = "compressedfoveation",
+                      type = "boolean",
+                      description = "Enables compressed foveation.  When active, and foveation is enabled, compressed foveation stores the foveated areas of the headset texture in a compressed format. This improves performance and increases upscaling quality, but removes the ability to sample or read pixels from the headset texture."
+                    },
+                    {
                       name = "submitdepth",
                       type = "boolean",
                       description = "Whether the depth buffer should be sent to the VR runtime (improves reprojection)."
@@ -242,6 +252,43 @@ return {
                       name = "overlay",
                       type = "boolean",
                       description = "Whether the project should run as an overlay.  Can also be a number to control sort order against other overlays (default is zero, higher numbers go on top).  Requires the `overlay` headset feature to be supported, see `lovr.headset.getFeatures`."
+                    },
+                    {
+                      name = "window",
+                      type = "table",
+                      description = "Initial properties for the headset window.",
+                      table = {
+                        {
+                          name = "width",
+                          type = "number",
+                          description = "The width of the window, in meters."
+                        },
+                        {
+                          name = "height",
+                          type = "number",
+                          description = "The height of the window, in meters."
+                        },
+                        {
+                          name = "depth",
+                          type = "number",
+                          description = "The depth of the window, in meters."
+                        },
+                        {
+                          name = "fullscreen",
+                          type = "boolean",
+                          description = "Whether the window should be fullscreen."
+                        }
+                      }
+                    },
+                    {
+                      name = "origin",
+                      type = "HeadsetOrigin",
+                      description = "The origin of the headset coordinate space.  Various different origins are available; pick the one that makes the most sense for your app."
+                    },
+                    {
+                      name = "controllerskeleton",
+                      type = "ControllerSkeletonMode",
+                      description = "Different ways `lovr.headset.getSkeleton` can return emulated hand tracking data when the user is holding a controller."
                     }
                   }
                 },

@@ -220,22 +220,9 @@ return {
               description = 'Whether a VR session should begin at startup.'
             },
             {
-              name = 'supersample',
-              type = 'number',
-              description = [[
-                A scaling factor to apply to the headset texture.  Can be any positive floating
-                point number, which gets multiplied by the default texture resolution.  A value
-                greater than 1 improves visual quality but reduces performance.  Can also be a
-                boolean, where "true" means "2.0".
-              ]]
-            },
-            {
-              name = 'seated',
+              name = 'debug',
               type = 'boolean',
-              description = [[
-                Whether <a data-key="lovr.headset.isSeated">seated mode</a> should be used instead
-                of standing, changing the headset coordinate space to place y=0 at eye level.
-              ]]
+              description = 'Enable additional OpenXR debug logging.'
             },
             {
               name = 'stencil',
@@ -256,6 +243,34 @@ return {
               ]]
             },
             {
+              name = 'supersample',
+              type = 'number',
+              description = [[
+                A scaling factor to apply to the headset texture.  Can be any positive floating
+                point number, which gets multiplied by the default texture resolution.  A value
+                greater than 1 improves visual quality but reduces performance.  Can also be a
+                boolean, where "true" means "2.0".
+              ]]
+            },
+            {
+              name = 'dynamicresolution',
+              type = 'boolean',
+              description = [[
+                Enables dynamic resolution when supported, which will scale the viewport of the
+                headset pass dynamically based on GPU usage.
+              ]]
+            },
+            {
+              name = 'compressedfoveation',
+              type = 'boolean',
+              description = [[
+                Enables compressed foveation.  When active, and foveation is enabled, compressed
+                foveation stores the foveated areas of the headset texture in a compressed format.
+                This improves performance and increases upscaling quality, but removes the ability
+                to sample or read pixels from the headset texture.
+              ]]
+            },
+            {
               name = 'submitdepth',
               type = 'boolean',
               description = [[
@@ -269,6 +284,49 @@ return {
                 Whether the project should run as an overlay.  Can also be a number to control sort
                 order against other overlays (default is zero, higher numbers go on top).  Requires
                 the `overlay` headset feature to be supported, see `lovr.headset.getFeatures`.
+              ]]
+            },
+            {
+              name = 'window',
+              type = 'table',
+              description = 'Initial properties for the headset window.',
+              table = {
+                {
+                  name = 'width',
+                  type = 'number',
+                  description = 'The width of the window, in meters.'
+                },
+                {
+                  name = 'height',
+                  type = 'number',
+                  description = 'The height of the window, in meters.'
+                },
+                {
+                  name = 'depth',
+                  type = 'number',
+                  description = 'The depth of the window, in meters.'
+                },
+                {
+                  name = 'fullscreen',
+                  type = 'boolean',
+                  description = 'Whether the window should be fullscreen.'
+                }
+              }
+            },
+            {
+              name = 'origin',
+              type = 'HeadsetOrigin',
+              description = [[
+                The origin of the headset coordinate space.  Various different origins are
+                available; pick the one that makes the most sense for your app.
+              ]]
+            },
+            {
+              name = 'controllerskeleton',
+              type = 'ControllerSkeletonMode',
+              description = [[
+                Different ways `lovr.headset.getSkeleton` can return emulated hand tracking data
+                when the user is holding a controller.
               ]]
             }
           }
@@ -412,13 +470,21 @@ return {
           -- Headset settings
           t.headset.connect = true
           t.headset.start = true
-          t.headset.supersample = false
-          t.headset.seated = false
+          t.headset.debug = false
           t.headset.stencil = false
           t.headset.antialias = true
           t.headset.hdr = false
+          t.headset.supersample = false
+          t.headset.dynamicresolution = false
+          t.headset.compressedfoveation = false
           t.headset.submitdepth = true
           t.headset.overlay = false
+          t.headset.window.width = 0
+          t.headset.window.height = 0
+          t.headset.window.depth = 0
+          t.headset.window.fullscreen = true
+          t.headset.origin = 'floor'
+          t.headset.controllerskeleton = 'controller'
 
           -- Math settings
           t.math.globals = true
