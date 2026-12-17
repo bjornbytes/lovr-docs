@@ -1,6 +1,6 @@
 return {
   tag = 'headset-misc',
-  summary = 'Get the Texture for the headset display.',
+  summary = 'Get the texture for the headset display.',
   description = [[
     Returns a Texture that will be submitted to the headset display.  This will be the render target
     used in the headset's render pass.  The texture is not guaranteed to be the same every frame,

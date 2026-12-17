@@ -23450,7 +23450,7 @@ return {
               module = "lovr.graphics",
               examples = {
                 {
-                  code = "-- don't render to anything\npass:setCanvas()\n\n-- render to a single texture, with a depth buffer and MSAA enabled\npass:setCanvas(texture)\n\n-- render to a texture, but don't use a depth buffer or MSAA\npass:setCanvas({ texture, depth = false, samples = 1 })\n\n-- add a stencil buffer\npass:setCanvas({ texture, depth = 'd24s8' })\n\n-- render to a multiple color textures (gbuffer)\npass:setCanvas(texture1, texture2)\n\n-- add a resolve texture\npass:setCanvas({ texture, resolve = resolve })\n\n-- enable readonly depth\npass:setCanvas({ texture, depth = { texture = depthtexture, readonly = true } })"
+                  code = "-- don't render to anything\npass:setCanvas()\n\n-- render to a single texture, with a depth buffer and MSAA enabled\npass:setCanvas(texture)\n\n-- render to a depth buffer, without any color textures\npass:setCanvas({ depth = texture })\n\n-- render to a texture, but don't use a depth buffer or MSAA\npass:setCanvas({ texture, depth = false, samples = 1 })\n\n-- add a stencil buffer\npass:setCanvas({ texture, depth = 'd24s8' })\n\n-- render to multiple color textures (gbuffer)\npass:setCanvas(texture1, texture2)\n\n-- add a resolve texture\npass:setCanvas({ texture, resolve = resolve })\n\n-- enable readonly depth\npass:setCanvas({ texture, depth = { texture = depthtexture, readonly = true } })"
                 }
               },
               notes = "Changing the canvas will reset the pass, as though `Pass:reset` was called.\n\nAll textures must have the same dimensions, layer counts, and multisample counts (except for resolve textures, which should have a sample count of 1).  They also must have been created with the `render` usage flag.\n\nThe number of layers in the textures determines how many views (cameras) the pass has.  Each draw will be rendered to all texture layers, as seen from the corresponding camera.  For example, VR rendering will use a canvas texture with 2 layers, one for each eye.\n\nTo render to a specific mipmap level or layer of a texture, use a texture view (`lovr.graphics.newTextureView`).\n\nMipmaps will be regenerated for all of canvas textures at the end of a render pass.\n\nIf the Pass has multiple color textures, a fragment shader should be used to write a different color to each texture.  Here's an example that writes red to the first texture and blue to the second texture:\n\n    // Declare an output variable for the second texture\n    layout(location = 1) out vec4 secondColor;\n\n    vec4 lovrmain() {\n      secondColor = vec4(0, 0, 1, 1);\n      return vec4(1, 0, 0, 1);\n    }",
@@ -28120,6 +28120,31 @@ return {
           }
         },
         {
+          name = "getDepthTexture",
+          tag = "headset-misc",
+          summary = "Get the depth texture.",
+          description = "Returns a depth texture that will be submitted to the VR system, which will be used to improve reprojection.  The texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, it is exposed for certain advanced use cases.",
+          key = "lovr.headset.getDepthTexture",
+          module = "lovr.headset",
+          notes = "This function may return `nil` if the headset is not being rendered to this frame.\n\nThe depth texture submission is enabled by default, but it can be disabled by setting `t.headset.submitdepth` to `false` in `lovr.conf`.  In this case, LÖVR will instead use a temporary depth texture when rendering to the headset, and this function will return `nil`.",
+          related = {
+            "lovr.headset.getTexture",
+            "lovr.headset.getPass"
+          },
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "texture",
+                  type = "Texture?",
+                  description = "The headset depth texture."
+                }
+              }
+            }
+          }
+        },
+        {
           name = "getDirection",
           tag = "input",
           summary = "Get the direction a device or model is pointing.",
@@ -28438,6 +28463,33 @@ return {
                   name = "dynamic",
                   type = "boolean",
                   description = "Whether dynamic foveation is active, allowing the system to reduce foveation based on GPU load."
+                }
+              }
+            }
+          }
+        },
+        {
+          name = "getFoveationTexture",
+          tag = "headset-misc",
+          summary = "Get the foveation texture.",
+          description = "Returns a foveation texture that can be used for foveated rendering, which renders pixels at a reduced rate on the edges of the screen to improve performance.\n\nThe texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, it is exposed for certain advanced use cases.  The foveation texture can be attached to a custom `Pass` using `Pass:setCanvas`.",
+          key = "lovr.headset.getFoveationTexture",
+          module = "lovr.headset",
+          notes = "This function may return `nil` if the headset is not being rendered to this frame, or if foveation is disabled.",
+          related = {
+            "lovr.headset.setFoveation",
+            "lovr.headset.getDepthTexture",
+            "lovr.headset.getTexture",
+            "lovr.headset.getPass"
+          },
+          variants = {
+            {
+              arguments = {},
+              returns = {
+                {
+                  name = "texture",
+                  type = "Texture?",
+                  description = "The foveation texture."
                 }
               }
             }
@@ -29014,7 +29066,7 @@ return {
         {
           name = "getTexture",
           tag = "headset-misc",
-          summary = "Get the Texture for the headset display.",
+          summary = "Get the texture for the headset display.",
           description = "Returns a Texture that will be submitted to the headset display.  This will be the render target used in the headset's render pass.  The texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.",
           key = "lovr.headset.getTexture",
           module = "lovr.headset",
