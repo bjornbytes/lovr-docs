@@ -6,8 +6,8 @@ return {
     reprojection.  The texture is not guaranteed to be the same every frame, and must be called
     every frame to get the current texture.
 
-    Normally you won't need to do anything with this texture, it is exposed for certain advanced use
-    cases.
+    Normally you won't need to do anything with this texture, because LÖVR attaches it to the main
+    headset pass.  It is exposed for certain advanced use cases.
   ]],
   arguments = {},
   returns = {

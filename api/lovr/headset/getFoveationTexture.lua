@@ -8,8 +8,9 @@ return {
     The texture is not guaranteed to be the same every frame, and must be called every frame to get
     the current texture.
 
-    Normally you won't need to do anything with this texture, it is exposed for certain advanced use
-    cases.  The foveation texture can be attached to a custom `Pass` using `Pass:setCanvas`.
+    Normally you won't need to do anything with this texture, because LÖVR attaches it automatically
+    to the default headset pass.  It is exposed for certain advanced use cases, like attaching it to
+    custom render passes that need to use foveated rendering.
   ]],
   arguments = {},
   returns = {
@@ -32,6 +33,7 @@ return {
     'lovr.headset.setFoveation',
     'lovr.headset.getDepthTexture',
     'lovr.headset.getTexture',
-    'lovr.headset.getPass'
+    'lovr.headset.getPass',
+    'Pass:setCanvas'
   }
 }

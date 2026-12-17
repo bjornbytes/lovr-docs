@@ -28123,7 +28123,7 @@ return {
           name = "getDepthTexture",
           tag = "headset-misc",
           summary = "Get the depth texture.",
-          description = "Returns a depth texture that will be submitted to the VR system, which will be used to improve reprojection.  The texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, it is exposed for certain advanced use cases.",
+          description = "Returns a depth texture that will be submitted to the VR system, which will be used to improve reprojection.  The texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, because LÖVR attaches it to the main headset pass.  It is exposed for certain advanced use cases.",
           key = "lovr.headset.getDepthTexture",
           module = "lovr.headset",
           notes = "This function may return `nil` if the headset is not being rendered to this frame.\n\nThe depth texture submission is enabled by default, but it can be disabled by setting `t.headset.submitdepth` to `false` in `lovr.conf`.  In this case, LÖVR will instead use a temporary depth texture when rendering to the headset, and this function will return `nil`.",
@@ -28472,7 +28472,7 @@ return {
           name = "getFoveationTexture",
           tag = "headset-misc",
           summary = "Get the foveation texture.",
-          description = "Returns a foveation texture that can be used for foveated rendering, which renders pixels at a reduced rate on the edges of the screen to improve performance.\n\nThe texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, it is exposed for certain advanced use cases.  The foveation texture can be attached to a custom `Pass` using `Pass:setCanvas`.",
+          description = "Returns a foveation texture that can be used for foveated rendering, which renders pixels at a reduced rate on the edges of the screen to improve performance.\n\nThe texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.\n\nNormally you won't need to do anything with this texture, because LÖVR attaches it automatically to the default headset pass.  It is exposed for certain advanced use cases, like attaching it to custom render passes that need to use foveated rendering.",
           key = "lovr.headset.getFoveationTexture",
           module = "lovr.headset",
           notes = "This function may return `nil` if the headset is not being rendered to this frame, or if foveation is disabled.",
@@ -28480,7 +28480,8 @@ return {
             "lovr.headset.setFoveation",
             "lovr.headset.getDepthTexture",
             "lovr.headset.getTexture",
-            "lovr.headset.getPass"
+            "lovr.headset.getPass",
+            "Pass:setCanvas"
           },
           variants = {
             {
