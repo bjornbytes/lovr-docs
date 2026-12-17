@@ -138,6 +138,9 @@ return {
     -- render to a single texture, with a depth buffer and MSAA enabled
     pass:setCanvas(texture)
 
+    -- render to a depth buffer, without any color textures
+    pass:setCanvas({ depth = texture })
+
     -- render to a texture, but don't use a depth buffer or MSAA
     pass:setCanvas({ texture, depth = false, samples = 1 })
 
