@@ -144,7 +144,7 @@ return {
     -- add a stencil buffer
     pass:setCanvas({ texture, depth = 'd24s8' })
 
-    -- render to a multiple color textures (gbuffer)
+    -- render to multiple color textures (gbuffer)
     pass:setCanvas(texture1, texture2)
 
     -- add a resolve texture
