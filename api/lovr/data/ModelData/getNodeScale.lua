@@ -30,7 +30,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node', 'space' },
+      arguments = { 'node', 'origin' },
       returns = { 'sx', 'sy', 'sz' }
     }
   },

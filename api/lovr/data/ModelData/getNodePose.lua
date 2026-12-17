@@ -46,7 +46,7 @@ return {
   },
   variants = {
     {
-      arguments = { 'node', 'space' },
+      arguments = { 'node', 'origin' },
       returns = { 'x', 'y', 'z', 'angle', 'ax', 'ay', 'az' }
     }
   },

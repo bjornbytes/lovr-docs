@@ -8610,6 +8610,12 @@ return {
                       name = "node",
                       type = "string | number",
                       description = "The name or index of a node."
+                    },
+                    {
+                      name = "origin",
+                      type = "OriginType",
+                      description = "Whether the orientation should be returned relative to the root node or the node's parent.",
+                      default = "'root'"
                     }
                   },
                   returns = {
@@ -8686,6 +8692,12 @@ return {
                       name = "node",
                       type = "string | number",
                       description = "The name or index of a node."
+                    },
+                    {
+                      name = "origin",
+                      type = "OriginType",
+                      description = "Whether the pose should be returned relative to the root node or the node's parent.",
+                      default = "'root'"
                     }
                   },
                   returns = {
@@ -8794,6 +8806,12 @@ return {
                       name = "node",
                       type = "string | number",
                       description = "The name or index of a node."
+                    },
+                    {
+                      name = "origin",
+                      type = "OriginType",
+                      description = "Whether the scale should be returned relative to the root node or the node's parent.",
+                      default = "'root'"
                     }
                   },
                   returns = {
@@ -8895,6 +8913,12 @@ return {
                       name = "node",
                       type = "string | number",
                       description = "The name or index of a node."
+                    },
+                    {
+                      name = "origin",
+                      type = "OriginType",
+                      description = "Whether the scale should be returned relative to the root node or the node's parent.",
+                      default = "'root'"
                     }
                   },
                   returns = {
@@ -27437,6 +27461,31 @@ return {
       description = "The `lovr.headset` module is where all the magical VR functionality is.  With it, you can access connected VR hardware and get information about the available space the player has.  Note that all units are reported in meters.  Position `(0, 0, 0)` is on the floor in the center of the play area.",
       key = "lovr.headset",
       enums = {
+        {
+          name = "ControllerSkeletonMode",
+          summary = "Different ways to emulate hand tracking data when holding a controller.",
+          description = "How hand tracking data should be emulated when holding a controller.\n\nThis is configured by the `t.headset.controllerskeleton` config option in `lovr.conf`.\n\n`lovr.headset.getSkeleton` also returns a `controller` field in the result table that indicates if the skeleton was emulated from controller inputs.",
+          key = "ControllerSkeletonMode",
+          module = "lovr.headset",
+          related = {
+            "lovr.headset.getSkeleton",
+            "lovr.conf"
+          },
+          values = {
+            {
+              name = "none",
+              description = "Do not return any hand tracking data when holding a controller."
+            },
+            {
+              name = "controller",
+              description = "Emulate hand tracking data using the input state of the controller, and have the hand joints conform to their \"true\" location on the controller."
+            },
+            {
+              name = "natural",
+              description = "Emulate hand tracking data using the input state of the controller, but have the hand joints perform gestures based on the controller inputs.  For example, the hand might animate between open palm, closed fist, and pointing index finger, depending on which buttons are touched or pressed."
+            }
+          }
+        },
         {
           name = "Device",
           summary = "Different types of input devices supported by the `lovr.headset` module.",
