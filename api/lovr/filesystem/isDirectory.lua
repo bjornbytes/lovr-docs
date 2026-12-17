@@ -21,6 +21,7 @@ return {
     }
   },
   related = {
-    'lovr.filesystem.isFile'
+    'lovr.filesystem.isFile',
+    'lovr.filesystem.exists'
   }
 }

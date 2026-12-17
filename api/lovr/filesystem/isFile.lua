@@ -21,6 +21,7 @@ return {
     }
   },
   related = {
-    'lovr.filesystem.isDirectory'
+    'lovr.filesystem.isDirectory',
+    'lovr.filesystem.exists'
   }
 }

@@ -11125,6 +11125,36 @@ return {
           }
         },
         {
+          name = "exists",
+          tag = "filesystem-files",
+          summary = "Check whether a path exists.",
+          description = "Check if a path exists and is a file or a directory.",
+          key = "lovr.filesystem.exists",
+          module = "lovr.filesystem",
+          related = {
+            "lovr.filesystem.isFile",
+            "lovr.filesystem.isDirectory"
+          },
+          variants = {
+            {
+              arguments = {
+                {
+                  name = "path",
+                  type = "string",
+                  description = "The path to check."
+                }
+              },
+              returns = {
+                {
+                  name = "exists",
+                  type = "boolean",
+                  description = "Whether the path exists."
+                }
+              }
+            }
+          }
+        },
+        {
           name = "getAppdataDirectory",
           tag = "filesystem-paths",
           summary = "Get the application data directory.",
@@ -11418,7 +11448,8 @@ return {
           key = "lovr.filesystem.isDirectory",
           module = "lovr.filesystem",
           related = {
-            "lovr.filesystem.isFile"
+            "lovr.filesystem.isFile",
+            "lovr.filesystem.exists"
           },
           variants = {
             {
@@ -11447,7 +11478,8 @@ return {
           key = "lovr.filesystem.isFile",
           module = "lovr.filesystem",
           related = {
-            "lovr.filesystem.isDirectory"
+            "lovr.filesystem.isDirectory",
+            "lovr.filesystem.exists"
           },
           variants = {
             {
