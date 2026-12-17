@@ -477,6 +477,29 @@ return {
       }
     },
     {
+      name = "filedropped",
+      tag = "callbacks",
+      summary = "Called when a file is dropped onto the desktop window.",
+      description = "The `lovr.filedropped` callback is called when a file or directory is dropped onto the desktop window.",
+      key = "lovr.filedropped",
+      module = "lovr",
+      related = {
+        "lovr.filechanged"
+      },
+      variants = {
+        {
+          arguments = {
+            {
+              name = "path",
+              type = "string",
+              description = "The absolute path of the file that was dropped."
+            }
+          },
+          returns = {}
+        }
+      }
+    },
+    {
       name = "focus",
       tag = "callbacks",
       summary = "Called when the application gains or loses input focus.",
