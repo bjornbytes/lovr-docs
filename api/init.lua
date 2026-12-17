@@ -23448,6 +23448,11 @@ return {
               description = "Sets the Pass's canvas.  The canvas is a set of textures that the Pass will draw to when it's submitted, along with configuration for the depth buffer and antialiasing.",
               key = "Pass:setCanvas",
               module = "lovr.graphics",
+              examples = {
+                {
+                  code = "-- don't render to anything\npass:setCanvas()\n\n-- render to a single texture, with a depth buffer and MSAA enabled\npass:setCanvas(texture)\n\n-- render to a texture, but don't use a depth buffer or MSAA\npass:setCanvas({ texture, depth = false, samples = 1 })\n\n-- add a stencil buffer\npass:setCanvas({ texture, depth = 'd24s8' })\n\n-- render to a multiple color textures (gbuffer)\npass:setCanvas(texture1, texture2)\n\n-- add a resolve texture\npass:setCanvas({ texture, resolve = resolve })\n\n-- enable readonly depth\npass:setCanvas({ texture, depth = { texture = depthtexture, readonly = true } })"
+                }
+              },
               notes = "Changing the canvas will reset the pass, as though `Pass:reset` was called.\n\nAll textures must have the same dimensions, layer counts, and multisample counts (except for resolve textures, which should have a sample count of 1).  They also must have been created with the `render` usage flag.\n\nThe number of layers in the textures determines how many views (cameras) the pass has.  Each draw will be rendered to all texture layers, as seen from the corresponding camera.  For example, VR rendering will use a canvas texture with 2 layers, one for each eye.\n\nTo render to a specific mipmap level or layer of a texture, use a texture view (`lovr.graphics.newTextureView`).\n\nMipmaps will be regenerated for all of canvas textures at the end of a render pass.\n\nIf the Pass has multiple color textures, a fragment shader should be used to write a different color to each texture.  Here's an example that writes red to the first texture and blue to the second texture:\n\n    // Declare an output variable for the second texture\n    layout(location = 1) out vec4 secondColor;\n\n    vec4 lovrmain() {\n      secondColor = vec4(0, 0, 1, 1);\n      return vec4(1, 0, 0, 1);\n    }",
               related = {
                 "Pass:getClear",
@@ -23500,7 +23505,7 @@ return {
                         {
                           name = "resolve",
                           type = "Texture | {Texture}",
-                          description = "When the main color texture(s) are multisampled, a single-sampled resolve texture can optionally be provided here for any of the color textures.  At the end of the pass, the multisampled texture data will be resolved into a single sample and stored in the resolve texture."
+                          description = "When the main color texture(s) are multisampled, a single-sampled resolve texture can optionally be provided here for any of the color textures.  At the end of the pass, the multisampled pixels will be resolved into single sampled pixels and stored in the resolve texture."
                         },
                         {
                           name = "foveation",

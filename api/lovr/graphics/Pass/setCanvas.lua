@@ -56,7 +56,7 @@ return {
           description = [[
             When the main color texture(s) are multisampled, a single-sampled resolve texture can
             optionally be provided here for any of the color textures.  At the end of the pass, the
-            multisampled texture data will be resolved into a single sample and stored in the
+            multisampled pixels will be resolved into single sampled pixels and stored in the
             resolve texture.
           ]]
         },
@@ -130,6 +130,28 @@ return {
           secondColor = vec4(0, 0, 1, 1);
           return vec4(1, 0, 0, 1);
         }
+  ]],
+  example = [[
+    -- don't render to anything
+    pass:setCanvas()
+
+    -- render to a single texture, with a depth buffer and MSAA enabled
+    pass:setCanvas(texture)
+
+    -- render to a texture, but don't use a depth buffer or MSAA
+    pass:setCanvas({ texture, depth = false, samples = 1 })
+
+    -- add a stencil buffer
+    pass:setCanvas({ texture, depth = 'd24s8' })
+
+    -- render to a multiple color textures (gbuffer)
+    pass:setCanvas(texture1, texture2)
+
+    -- add a resolve texture
+    pass:setCanvas({ texture, resolve = resolve })
+
+    -- enable readonly depth
+    pass:setCanvas({ texture, depth = { texture = depthtexture, readonly = true } })
   ]],
   related = {
     'Pass:getClear',
