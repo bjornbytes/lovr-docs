@@ -14,7 +14,7 @@ return {
       type = 'table',
       description = [[
         The canvas.  Each numeric key is a color texture to render to (up to 4), along with the
-        following keys to control depth buffer and antialiasing settings:
+        following keys:
       ]],
       table = {
         {
