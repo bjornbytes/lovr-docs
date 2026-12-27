@@ -225,6 +225,11 @@ return {
           <td></td>
         </tr>
         <tr>
+          <td><code>textureSamples</code></td>
+          <td>4</td>
+          <td>16</td>
+        </tr>
+        <tr>
           <td><code>renderSize</code></td>
           <td>{ 4096, 4096, 6 }</td>
           <td></td>
