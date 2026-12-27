@@ -29,6 +29,11 @@ return {
           description = 'The maximum depth of `array` textures.'
         },
         {
+          name = 'textureSamples',
+          type = 'number',
+          description = 'The maximum number of samples a texture can have.'
+        },
+        {
           name = 'renderSize',
           type = 'table',
           description = [[

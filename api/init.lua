@@ -13516,6 +13516,11 @@ return {
                       description = "The maximum depth of `array` textures."
                     },
                     {
+                      name = "textureSamples",
+                      type = "number",
+                      description = "The maximum number of samples a texture can have."
+                    },
+                    {
                       name = "renderSize",
                       type = "table",
                       description = "The maximum width, height, and layer count of a texture (or texture view) used as a render target."
